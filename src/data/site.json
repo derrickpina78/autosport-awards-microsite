@@ -2,12 +2,12 @@
   "phase": "voting",
   "eventName": "Autosport Awards 2027",
   "edition": "The 39th Autosport Awards",
-  "showDate": "2027-01-20T19:00:00+00:00",
-  "showDateLabel": "January 2027",
+  "showDate": "2027-02-03T19:00:00+00:00",
+  "showDateLabel": "February 3 2027",
   "venueLabel": "The Roundhouse, London",
   "votingClosesAt": "2027-01-10T23:59:00+00:00",
-  "votingClosesLabel": "[DATE]",
-  "voteUrl": "https://www.autosport.com/awards/vote",
+  "votingClosesLabel": "January 1, 2027",
+  "voteUrl": "https://www.autosport.com/awards-voting/",
   "partnerEmail": "partnerships@example.com",
   "sectionOrder": {
     "announce": [
@@ -78,7 +78,7 @@
       "cta"
     ]
   },
-  "logo": "/src/assets/logos/autosport-awards.png",
+  "logo": "/src/assets/logos/2027-autosport-awards-glitter.png",
   "footerLogo": "/src/assets/logos/motorsport-network.png",
   "seo": {
     "title": "Autosport Awards 2027 · Vote now",
