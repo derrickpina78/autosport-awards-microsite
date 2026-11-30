@@ -1,0 +1,38 @@
+---
+// Component 04 — Video feature. Poster and play button only; no video bytes
+// load until the visitor presses play. Swap in an HLS/Mux player here later
+// without touching any section.
+import Img from './Img.astro';
+
+interface Props { poster: string; src?: string; title: string; duration?: string; }
+const { poster, src, title, duration } = Astro.props;
+---
+<div class="video-feature relative aspect-video overflow-hidden rounded-md bg-black" data-src={src}>
+  <Img src={poster} alt="" sizes="(min-width: 1280px) 1200px, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+  <button type="button" class="vf-play group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/30 transition-colors hover:bg-ink/10" aria-label={`Play: ${title}`}>
+    <span class="flex h-20 w-20 items-center justify-center rounded-full bg-brand transition-transform group-hover:scale-105">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+    </span>
+    {duration && <span class="text-sm font-semibold">{duration}</span>}
+    {!src && <span class="placeholder-flag">Video file not added yet</span>}
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.video-feature').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('.vf-play');
+    const src = box.dataset.src;
+    if (!btn || !src) return;
+    btn.addEventListener('click', () => {
+      const v = document.createElement('video');
+      v.src = src;
+      v.controls = true;
+      v.playsInline = true;
+      v.autoplay = true;
+      v.className = 'absolute inset-0 h-full w-full bg-black';
+      box.appendChild(v);
+      btn.remove();
+      v.play().catch(() => {});
+    });
+  });
+</script>

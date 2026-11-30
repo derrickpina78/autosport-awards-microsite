@@ -1,0 +1,112 @@
+{
+  "eyebrow": "Voting is open",
+  "title": "Your vote decides seven awards.",
+  "body": "Last year 500,000 votes decided the winners, revealed live on stage in front of a Fan Zone of invited fans. Pick your favorites in each category.",
+  "categories": [
+    {
+      "name": "Driver of the Year",
+      "image": "/src/assets/images/cat-driver.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "",
+      "winner2026": "Max Verstappen",
+      "revealed": false,
+      "winner": "",
+      "slug": "driver"
+    },
+    {
+      "name": "Rookie of the Year",
+      "image": "/src/assets/images/cat-rookie.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "",
+      "winner2026": "Isack Hadjar",
+      "revealed": false,
+      "winner": "",
+      "slug": "rookie"
+    },
+    {
+      "name": "Team of the Year",
+      "image": "/src/assets/images/cat-team.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "",
+      "winner2026": "McLaren F1 Team",
+      "revealed": false,
+      "winner": "",
+      "slug": "team"
+    },
+    {
+      "name": "British Driver of the Year",
+      "image": "/src/assets/images/cat-british.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "",
+      "winner2026": "Lando Norris",
+      "revealed": false,
+      "winner": "",
+      "slug": "british-driver"
+    },
+    {
+      "name": "Car of the Year",
+      "image": "/src/assets/images/cat-car.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "",
+      "winner2026": "McLaren F1 Team",
+      "revealed": false,
+      "winner": "",
+      "slug": "car"
+    },
+    {
+      "name": "Moment of the Year",
+      "image": "/src/assets/images/cat-moment.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "Bahrain International Circuit",
+      "winner2026": "Kubica wins Le Mans with Ferrari",
+      "revealed": false,
+      "winner": "",
+      "slug": "moment"
+    },
+    {
+      "name": "Creator of the Year",
+      "image": "/src/assets/images/cat-creator.jpg",
+      "nominees": [
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]",
+        "[Nominee]"
+      ],
+      "presentedBy": "",
+      "winner2026": "P1 with Matt & Tommy",
+      "revealed": false,
+      "winner": "",
+      "slug": "creator"
+    }
+  ]
+}

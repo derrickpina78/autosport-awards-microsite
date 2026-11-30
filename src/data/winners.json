@@ -1,0 +1,77 @@
+{
+  "eyebrow": "2026",
+  "title": "The Winners Circle",
+  "features": [
+    {
+      "eyebrow": "Inaugural Autosport Champion",
+      "name": "Lando Norris",
+      "text": "From 2016 McLaren Autosport BRDC Young Driver of the Year to Formula 1 World Champion. Presented by Sir Jackie Stewart, who gave Norris his first Autosport honour in 2013.",
+      "image": "/src/assets/images/lando-champion-stage.jpg",
+      "clip": ""
+    },
+    {
+      "eyebrow": "Gold Medal Icon",
+      "name": "Ross Brawn",
+      "text": "A lifetime that shaped modern Grand Prix racing. Presented by Jean Todt and Martin Brundle, joining past recipients Todt, Roger Penske and Sir Jackie Stewart.",
+      "image": "/src/assets/images/ross-brawn-gold-medal.jpg",
+      "clip": ""
+    }
+  ],
+  "items": [
+    {
+      "name": "Isack Hadjar",
+      "award": "Rookie of the Year",
+      "image": "/src/assets/images/winner-hadjar.jpg"
+    },
+    {
+      "name": "Lando Norris",
+      "award": "Inaugural Autosport Champion",
+      "image": "/src/assets/images/winner-norris.jpg"
+    },
+    {
+      "name": "Doriane Pin",
+      "award": "F1 Academy Series Champion",
+      "image": "/src/assets/images/winner-pin.jpg"
+    },
+    {
+      "name": "Maya Weug",
+      "award": "F1 Academy Second Place",
+      "image": "/src/assets/images/winner-weug.jpg"
+    },
+    {
+      "name": "Chloe Chambers",
+      "award": "F1 Academy Third Place",
+      "image": "/src/assets/images/winner-chambers.jpg"
+    },
+    {
+      "name": "Ross Brawn",
+      "award": "Gold Medal Icon",
+      "image": "/src/assets/images/winner-brawn.jpg"
+    },
+    {
+      "name": "Andrea Stella, McLaren F1",
+      "award": "Team of the Year · Car of the Year",
+      "image": "/src/assets/images/winner-stella.jpg"
+    },
+    {
+      "name": "Katharina Nowak, Miami GP",
+      "award": "Promoter of the Year",
+      "image": "/src/assets/images/winner-nowak.jpg"
+    },
+    {
+      "name": "Oracle Red Bull Racing",
+      "award": "Brand Partner of the Year",
+      "image": "/src/assets/images/winner-red-bull.jpg"
+    },
+    {
+      "name": "More Than Equal",
+      "award": "Pioneering & Innovation",
+      "image": "/src/assets/images/winner-more-than-equal.jpg"
+    },
+    {
+      "name": "P1 with Matt & Tommy",
+      "award": "Creator of the Year",
+      "image": "/src/assets/images/winner-matt-tommy.jpg"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+---
+import StatStrip from '../components/StatStrip.astro';
+import stats from '../data/stats.json';
+---
+<section id="stats" class="section border-y border-line" aria-label="Autosport Awards 2026 in numbers">
+  <div class="wrap"><StatStrip items={stats.items} /></div>
+</section>

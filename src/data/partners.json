@@ -1,0 +1,41 @@
+{
+  "eyebrow": "2026 partners",
+  "items": [
+    {
+      "name": "Heineken",
+      "logo": "/src/assets/logos/heineken.png"
+    },
+    {
+      "name": "LEGO",
+      "logo": "/src/assets/logos/lego.png"
+    },
+    {
+      "name": "Bahrain International Circuit",
+      "logo": "/src/assets/logos/bahrain-international-circuit.png"
+    },
+    {
+      "name": "F1 Academy",
+      "logo": "/src/assets/logos/f1-academy.png"
+    },
+    {
+      "name": "Videri",
+      "logo": "/src/assets/logos/videri.png"
+    },
+    {
+      "name": "FORA",
+      "logo": "/src/assets/logos/fora.png"
+    },
+    {
+      "name": "Aminess Hotels & Resorts",
+      "logo": "/src/assets/logos/aminess.png"
+    },
+    {
+      "name": "Quadrant",
+      "logo": "/src/assets/logos/quadrant.png"
+    },
+    {
+      "name": "Grand Prix Trust",
+      "logo": "/src/assets/logos/grand-prix-trust.png"
+    }
+  ]
+}

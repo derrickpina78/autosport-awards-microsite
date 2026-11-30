@@ -1,0 +1,38 @@
+{
+  "eyebrow": "Event info",
+  "title": "The Roundhouse, London",
+  "body": "Built in 1846 as a railway turntable shed, rocked by Hendrix, Bowie and The Doors, and now a modern performance space. [Confirm the 2027 venue.]",
+  "image": "/src/assets/images/venue-roundhouse.jpg",
+  "facts": [
+    {
+      "label": "Date",
+      "value": "[Day] January 2027"
+    },
+    {
+      "label": "Dress code",
+      "value": "[Black tie]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I book a table?",
+      "a": "[Answer from the events team.]"
+    },
+    {
+      "q": "When does fan voting close, and how does it work?",
+      "a": "[Answer: voting window, how many votes per person, where winners are revealed.]"
+    },
+    {
+      "q": "Can fans attend the Fan Zone?",
+      "a": "[Answer: how Fan Zone places are allocated.]"
+    },
+    {
+      "q": "Where can I watch the show?",
+      "a": "[Answer: broadcast or stream details.]"
+    },
+    {
+      "q": "Press and creator accreditation",
+      "a": "[Answer: who to contact and by when.]"
+    }
+  ]
+}

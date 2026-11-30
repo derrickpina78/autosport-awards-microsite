@@ -1,0 +1,67 @@
+{
+  "eyebrow": "Partner with us",
+  "title": "Put your brand on racing's defining night.",
+  "body": "In 2026, partners did more than add a logo. They ran the bar, gave out an award, built LEGO with the room and took over the venue screens.",
+  "cases": [
+    {
+      "name": "Heineken",
+      "text": "Fully integrated bar, branded moments, and fan interviews led by Daniel Mac.",
+      "image": "/src/assets/images/case-heineken.jpg"
+    },
+    {
+      "name": "Bahrain International Circuit",
+      "text": "Owned Moment of the Year, from the start of voting to the live reveal.",
+      "image": "/src/assets/images/case-bahrain.jpg"
+    },
+    {
+      "name": "F1 Academy",
+      "text": "Car display and the official season prize giving on stage.",
+      "image": "/src/assets/images/case-f1-academy.jpg"
+    },
+    {
+      "name": "LEGO",
+      "text": "Co-branded car display and live build moments during dessert.",
+      "image": "/src/assets/images/case-lego.jpg"
+    },
+    {
+      "name": "Videri",
+      "text": "Venue-wide screens and ambient visuals all night.",
+      "image": "/src/assets/images/case-videri.jpg"
+    }
+  ],
+  "tiersNote": "Draft tiers. Replace with the sales team's packages.",
+  "tiers": [
+    {
+      "name": "Award presenting partner",
+      "text": "“Presented by” on one award, from the start of voting to the on-stage reveal.",
+      "availability": "[N available]"
+    },
+    {
+      "name": "Experience partner",
+      "text": "Own a part of the night: the bar, the Fan Zone or the after-party.",
+      "availability": "[N available]"
+    },
+    {
+      "name": "Venue & screen partner",
+      "text": "Branding and screen takeovers across the venue.",
+      "availability": "[N available]"
+    },
+    {
+      "name": "Hospitality & tables",
+      "text": "VIP packages and tables for client entertaining.",
+      "availability": "[N tables]"
+    }
+  ],
+  "form": {
+    "title": "Get the 2027 partnership deck",
+    "interests": [
+      "Award presenting partner",
+      "Experience partner",
+      "Venue & screen partner",
+      "Hospitality & tables",
+      "Not sure yet"
+    ],
+    "button": "Send me the deck",
+    "endpoint": ""
+  }
+}

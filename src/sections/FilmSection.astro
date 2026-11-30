@@ -1,0 +1,11 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import VideoFeature from '../components/VideoFeature.astro';
+import film from '../data/film.json';
+---
+<section id="film" class="section">
+  <div class="wrap flex flex-col gap-8">
+    <SectionHeader eyebrow="The film" title={film.title} body={film.caption} />
+    <VideoFeature poster={film.poster} src={film.src} title={film.title} duration={film.duration} />
+  </div>
+</section>

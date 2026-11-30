@@ -1,0 +1,135 @@
+---
+// Page shell: fonts, nav, footer, the mobile sticky CTA bar and the shared
+// clip player. Fixed site parts, not counted in the 14 components.
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import site from '../data/site.json';
+
+interface NavLink { href: string; label: string; }
+interface Props { nav: NavLink[]; primaryCta: NavLink; secondaryCta?: NavLink; }
+const { nav, primaryCta, secondaryCta } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.seo.title}</title>
+    <meta name="description" content={site.seo.description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={site.seo.title} />
+    <meta property="og:description" content={site.seo.description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#140405" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+
+    <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+      <div class="wrap flex min-h-16 items-center justify-between gap-6 md:min-h-20">
+        <a href="#top" class="shrink-0" aria-label={`${site.eventName} home`}>
+          <Logo src={site.logo} alt={site.eventName} height={40} class="h-9 w-auto md:h-10" />
+        </a>
+        <nav aria-label="Sections" class="hidden lg:block">
+          <ul class="flex items-center gap-6 font-display text-sm font-bold uppercase tracking-wider text-white/80" role="list">
+            {nav.map((l) => <li><a href={l.href} class="hover:text-white">{l.label}</a></li>)}
+          </ul>
+        </nav>
+        <div class="flex items-center gap-2">
+          <a href={primaryCta.href} class="btn-primary min-h-10 px-4 text-sm">{primaryCta.label}</a>
+          <button type="button" id="menu-btn" class="flex h-11 w-11 items-center justify-center rounded-sm border border-white/30 lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </button>
+        </div>
+      </div>
+      <nav id="menu" aria-label="Sections" class="hidden border-t border-line bg-ink lg:hidden">
+        <ul class="wrap flex flex-col py-4 font-display text-2xl font-bold uppercase" role="list">
+          {nav.map((l) => <li><a href={l.href} class="block py-3">{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="border-t border-line bg-maroon py-12 pb-28 md:pb-12">
+      <div class="wrap flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div class="flex items-center gap-6">
+          <Logo src={site.logo} alt={site.eventName} height={48} class="h-12 w-auto" />
+          <Logo src={site.footerLogo} alt="Motorsport Network" height={32} class="h-8 w-auto" />
+        </div>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65" role="list">
+          <li><a href="#" class="hover:text-white">[Social links]</a></li>
+          <li><a href={`mailto:${site.partnerEmail}`} class="hover:text-white">Contact</a></li>
+          <li><a href="#" class="hover:text-white">Privacy</a></li>
+          <li><a href="#" class="hover:text-white">Terms</a></li>
+          <li>© {new Date().getFullYear()} Motorsport Network</li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Mobile sticky CTA: appears after the hero, hides over the partner section. -->
+    <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 flex translate-y-full gap-2 border-t border-line bg-ink/95 p-3 transition-transform duration-300 md:hidden" aria-hidden="true">
+      <a href={primaryCta.href} class="btn-primary flex-1" tabindex="-1">{primaryCta.label}</a>
+      {secondaryCta && <a href={secondaryCta.href} class="btn-outline" tabindex="-1">{secondaryCta.label}</a>}
+    </div>
+
+    <!-- Shared clip player: one video element for every clip on the page. -->
+    <dialog id="player" class="m-auto w-[min(92vw,420px)] bg-transparent p-0 backdrop:bg-black/85" aria-label="Video player">
+      <div class="relative">
+        <button type="button" id="player-close" class="absolute -top-12 right-0 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink" aria-label="Close video">✕</button>
+        <video id="player-video" class="aspect-[9/16] w-full rounded-md bg-black" controls playsinline></video>
+        <p id="player-msg" class="mt-3 hidden text-center"><span class="placeholder-flag">Clip file not added yet</span></p>
+      </div>
+    </dialog>
+
+    <script>
+      // Nav background once the page scrolls.
+      const nav = document.getElementById('nav')!;
+      const onScroll = () => nav.classList.toggle('bg-ink/95', scrollY > 40);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      // Mobile menu.
+      const btn = document.getElementById('menu-btn')!;
+      const menu = document.getElementById('menu')!;
+      const setMenu = (open: boolean) => { menu.classList.toggle('hidden', !open); btn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('bg-ink', open); };
+      btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+
+      // Sticky mobile CTA.
+      const bar = document.getElementById('sticky-cta')!;
+      const hero = document.getElementById('top');
+      const partner = document.getElementById('partner');
+      let pastHero = false, overPartner = false;
+      const sync = () => {
+        const show = pastHero && !overPartner;
+        bar.classList.toggle('translate-y-full', !show);
+        bar.setAttribute('aria-hidden', String(!show));
+        bar.querySelectorAll('a').forEach((a) => (a.tabIndex = show ? 0 : -1));
+      };
+      if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(hero);
+      if (partner) new IntersectionObserver(([e]) => { overPartner = e.isIntersecting; sync(); }).observe(partner);
+
+      // Shared player: created on open, emptied on close, one clip at a time.
+      const dlg = document.getElementById('player') as HTMLDialogElement;
+      const vid = document.getElementById('player-video') as HTMLVideoElement;
+      const msg = document.getElementById('player-msg')!;
+      document.addEventListener('click', (e) => {
+        const t = (e.target as HTMLElement).closest<HTMLElement>('[data-player-src]');
+        if (!t) return;
+        const src = t.dataset.playerSrc;
+        vid.classList.toggle('hidden', !src);
+        msg.classList.toggle('hidden', !!src);
+        if (src) { vid.src = src; vid.play().catch(() => {}); }
+        dlg.showModal();
+      });
+      const close = () => dlg.close();
+      document.getElementById('player-close')!.addEventListener('click', close);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+      dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
+    </script>
+  </body>
+</html>

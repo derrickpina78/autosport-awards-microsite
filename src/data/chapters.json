@@ -1,0 +1,27 @@
+{
+  "eyebrow": "The awards",
+  "title": "Fan-led and expertly judged.",
+  "body": "The night is presented in five chapters: excellence on track, leadership off it, and the moments that defined the year.",
+  "items": [
+    {
+      "name": "Autosport Champion",
+      "text": "The headline honour. Inaugural winner: Lando Norris."
+    },
+    {
+      "name": "Gold Medal Icon",
+      "text": "Lifetime achievement. 2026: Ross Brawn."
+    },
+    {
+      "name": "The Fan Vote",
+      "text": "Seven categories decided by fans."
+    },
+    {
+      "name": "The Business of Racing",
+      "text": "Judged awards for brand partnership, innovation and promoter of the year."
+    },
+    {
+      "name": "F1 Academy Prize Giving",
+      "text": "The official season prize giving, presented by Susie Wolff and Bradley Lord."
+    }
+  ]
+}

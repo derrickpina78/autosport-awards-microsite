@@ -1,0 +1,15 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import StatStrip from '../components/StatStrip.astro';
+import LogoWall from '../components/LogoWall.astro';
+import Quotes from '../components/Quotes.astro';
+import cov from '../data/coverage.json';
+---
+<section id="coverage" class="section bg-maroon">
+  <div class="wrap flex flex-col gap-12">
+    <SectionHeader eyebrow={cov.eyebrow} title={cov.title} />
+    <StatStrip items={cov.stats} />
+    <LogoWall items={cov.outlets} variant="media" />
+    <Quotes items={cov.quotes} />
+  </div>
+</section>

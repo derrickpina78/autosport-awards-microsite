@@ -1,0 +1,23 @@
+---
+// Component 10 — Quotes. Variants: row (1–3 cards) · single (large).
+interface Quote { text: string; by: string; }
+interface Props { items: Quote[]; variant?: 'row' | 'single'; }
+const { items, variant = 'row' } = Astro.props;
+---
+{variant === 'single' ? (
+  <figure class="flex flex-col gap-3 border-l-2 border-brand pl-5">
+    <blockquote class="font-display text-2xl font-semibold italic leading-snug md:text-3xl">“{items[0].text}”</blockquote>
+    <figcaption class="text-sm text-white/60">{items[0].by}</figcaption>
+  </figure>
+) : (
+  <ul class="grid gap-4 md:grid-cols-3" role="list">
+    {items.map((q) => (
+      <li class="card p-6">
+        <figure class="flex h-full flex-col gap-4">
+          <blockquote class="text-lg font-medium italic leading-relaxed">“{q.text}”</blockquote>
+          <figcaption class="mt-auto text-sm text-white/60">{q.by.startsWith('[') ? <span class="placeholder-flag">{q.by}</span> : q.by}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+)}

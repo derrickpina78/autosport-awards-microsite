@@ -1,0 +1,12 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import CardGrid from '../components/CardGrid.astro';
+import chapters from '../data/chapters.json';
+const items = chapters.items.map((c, i) => ({ eyebrow: `Chapter ${i + 1}`, title: c.name, text: c.text }));
+---
+<section id="awards" class="section">
+  <div class="wrap flex flex-col gap-10">
+    <SectionHeader eyebrow={chapters.eyebrow} title={chapters.title} body={chapters.body} />
+    <CardGrid variant="text" items={items} cols={3} />
+  </div>
+</section>

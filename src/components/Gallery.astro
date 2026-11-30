@@ -1,0 +1,38 @@
+---
+// Component 13 — Gallery. Mosaic of the first 6 photos; every photo opens in
+// the full-screen viewer (GLightbox). Full-size images load only when opened.
+import { getImage as getMeta } from '../lib/images';
+import { getImage } from 'astro:assets';
+import Img from './Img.astro';
+
+interface Item { image: string; caption?: string; }
+interface Props { items: Item[]; id: string; }
+const { items, id } = Astro.props;
+const full = await Promise.all(items.map((it) => getImage({ src: getMeta(it.image), width: 1800, format: 'webp', quality: 80 })));
+const shown = items.slice(0, 5); // 1 large + 4 small fills the mosaic exactly
+---
+<div class="grid auto-rows-[140px] grid-cols-2 gap-2 md:auto-rows-[180px] md:grid-cols-4 md:gap-3">
+  {shown.map((it, i) => (
+    <a
+      href={full[i].src}
+      class:list={['glightbox group relative overflow-hidden rounded-md', i === 0 && 'col-span-2 row-span-2']}
+      data-gallery={id}
+      data-description={it.caption}
+      aria-label={`Open photo: ${it.caption ?? 'gallery'}`}
+    >
+      <Img src={it.image} alt={it.caption ?? ''} sizes={i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'} class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+      {i === shown.length - 1 && items.length > shown.length && (
+        <span class="absolute inset-0 flex items-center justify-center bg-ink/65 font-display text-2xl font-bold uppercase">+{items.length - shown.length} photos</span>
+      )}
+    </a>
+  ))}
+  {items.slice(shown.length).map((it, j) => (
+    <a href={full[shown.length + j].src} class="glightbox hidden" data-gallery={id} data-description={it.caption} aria-hidden="true" tabindex="-1"></a>
+  ))}
+</div>
+
+<script>
+  import GLightbox from 'glightbox';
+  import 'glightbox/dist/css/glightbox.min.css';
+  GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+</script>

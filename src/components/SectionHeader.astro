@@ -1,0 +1,16 @@
+---
+// Component 02 — Section header. Tops every section.
+interface Props { eyebrow?: string; title: string; body?: string; align?: 'left' | 'center'; size?: 'lg' | 'md'; }
+const { eyebrow, title, body, align = 'left', size = 'lg' } = Astro.props;
+const center = align === 'center';
+---
+<header class:list={['flex flex-col gap-4 md:gap-5', center ? 'items-center text-center' : 'items-start']}>
+  <div class:list={['flex w-full flex-wrap items-end justify-between gap-6', center && 'justify-center']}>
+    <div class:list={['flex max-w-3xl flex-col gap-4', center && 'items-center']}>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 class:list={[size === 'lg' ? 'head-lg' : 'head-md']}>{title}</h2>
+      {body && <p class="lede max-w-2xl">{body}</p>}
+    </div>
+    <slot name="action" />
+  </div>
+</header>

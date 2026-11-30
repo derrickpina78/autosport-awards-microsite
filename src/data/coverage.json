@@ -1,0 +1,75 @@
+{
+  "eyebrow": "Coverage & reach",
+  "title": "The stories that travelled",
+  "stats": [
+    {
+      "value": "106M",
+      "label": "Earned media impressions"
+    },
+    {
+      "value": "24.6M",
+      "label": "Social views"
+    },
+    {
+      "value": "2.15M",
+      "label": "Social engagements",
+      "flag": "Deck also says 500K. Confirm."
+    }
+  ],
+  "outlets": [
+    {
+      "name": "Sky Sports",
+      "logo": "/src/assets/logos/sky-sports.png"
+    },
+    {
+      "name": "BBC",
+      "logo": "/src/assets/logos/bbc.png"
+    },
+    {
+      "name": "ET",
+      "logo": "/src/assets/logos/et.png"
+    },
+    {
+      "name": "People",
+      "logo": "/src/assets/logos/people.png"
+    },
+    {
+      "name": "Daily Mail",
+      "logo": "/src/assets/logos/daily-mail.png"
+    },
+    {
+      "name": "CBS Sports",
+      "logo": "/src/assets/logos/cbs-sports.png"
+    },
+    {
+      "name": "Reuters",
+      "logo": "/src/assets/logos/reuters.png"
+    },
+    {
+      "name": "MSN",
+      "logo": "/src/assets/logos/msn.png"
+    },
+    {
+      "name": "The Sun",
+      "logo": "/src/assets/logos/the-sun.png"
+    },
+    {
+      "name": "The Independent",
+      "logo": "/src/assets/logos/the-independent.png"
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Autosport has always stood for passion, performance and community, and fans being present makes this even more meaningful.",
+      "by": "Werner Brell, Motorsport Network CEO"
+    },
+    {
+      "text": "It's been a good year for things that go fast. So many legends in one room…",
+      "by": "[Attribution: host, slide 42]"
+    },
+    {
+      "text": "My heart is racing… thank you to everyone who voted… it is a dream come true.",
+      "by": "[Attribution: winner, slide 42]"
+    }
+  ]
+}

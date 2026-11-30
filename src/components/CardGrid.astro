@@ -1,0 +1,54 @@
+---
+// Component 06 — Card grid. One card shell, 2–4 columns.
+// Card variants: category · text · person · case.
+// mobile="scroll": cards swipe sideways on phones (CSS scroll-snap, no JS), grid from 640px up.
+import Img from './Img.astro';
+
+type Variant = 'category' | 'text' | 'person' | 'case';
+interface Item {
+  title: string;
+  text?: string;
+  eyebrow?: string;
+  image?: string;
+  lines?: string[];           // category: nominees
+  footnote?: string;          // category: "2026 winner: …"
+  badge?: string;             // category: "Presented by …"
+  action?: { label: string; href: string };
+}
+interface Props { items: Item[]; variant: Variant; cols?: 2 | 3 | 4; mobile?: 'stack' | 'scroll'; }
+const { items, variant, cols = 3, mobile = 'stack' } = Astro.props;
+const scroll = mobile === 'scroll';
+const colClass = { 2: 'md:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols];
+const imgSizes = { 2: '(min-width: 768px) 50vw, 100vw', 3: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', 4: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' }[cols];
+---
+<ul class:list={[scroll ? '-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0' : 'grid', 'gap-4 md:gap-5', colClass]} role="list">
+  {items.map((it) => (
+    <li class:list={['card flex', variant === 'person' ? 'flex-col sm:flex-row' : 'flex-col', scroll && 'w-[82%] shrink-0 snap-start sm:w-auto']}>
+      {it.image && (
+        <div class:list={[
+          'relative shrink-0 overflow-hidden',
+          variant === 'person' ? 'aspect-[4/5] sm:aspect-auto sm:w-2/5' : variant === 'category' ? 'aspect-[16/10]' : 'aspect-[4/3]',
+        ]}>
+          <Img src={it.image} alt="" sizes={imgSizes} class="h-full w-full object-cover" />
+        </div>
+      )}
+      <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
+        {it.eyebrow && <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-soft">{it.eyebrow}</p>}
+        <h3 class="head-md">{it.title}</h3>
+        {it.badge && <p class="text-xs text-white/60">Presented by <span class="font-semibold text-white/85">{it.badge}</span></p>}
+        {it.lines && (
+          <ul class="flex flex-wrap gap-1.5" role="list">
+            {it.lines.map((l) => <li class="chip">{l}</li>)}
+          </ul>
+        )}
+        {it.text && <p class="text-sm leading-relaxed text-white/70">{it.text}</p>}
+        {(it.action || it.footnote) && (
+          <div class="mt-auto flex flex-col gap-2 pt-2">
+            {it.action && <a href={it.action.href} class="btn-outline min-h-11 text-sm">{it.action.label}</a>}
+            {it.footnote && <p class="text-xs text-white/55">{it.footnote}</p>}
+          </div>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>

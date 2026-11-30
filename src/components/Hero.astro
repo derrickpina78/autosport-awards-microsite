@@ -1,0 +1,102 @@
+---
+// Component 01 — Hero. Poster paints first; the background loop is attached
+// after page load, and only when the visitor's settings and connection allow.
+import Img from './Img.astro';
+import Logo from './Logo.astro';
+
+interface Cta { label: string; href: string; style: 'primary' | 'outline' | 'light'; }
+interface Props {
+  logo: string; logoAlt: string;
+  badge?: string; dateLine: string; headline: string; subhead: string;
+  poster: string; videoDesktop?: string; videoMobile?: string;
+  ctas: Cta[];
+  countdownTo?: string; countdownLabel?: string; countdownConfirmed?: boolean;
+}
+const p = Astro.props;
+const btn = { primary: 'btn-primary', outline: 'btn-outline', light: 'btn-light' };
+---
+<section id="top" class="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
+  <div class="absolute inset-0 -z-10">
+    <Img src={p.poster} alt="" priority class="h-full w-full object-cover" />
+    {(p.videoDesktop || p.videoMobile) && (
+      <video
+        id="hero-video"
+        class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
+        muted loop playsinline preload="none" aria-hidden="true"
+        data-src-desktop={p.videoDesktop} data-src-mobile={p.videoMobile}
+      ></video>
+    )}
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-ink"></div>
+  </div>
+
+  <div class="wrap flex flex-col items-center gap-6 text-center">
+    <Logo src={p.logo} alt={p.logoAlt} height={120} class="h-24 w-auto md:h-32" />
+    {p.badge && (
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-1.5 font-display text-sm font-bold uppercase tracking-[0.18em]">
+        <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-brand"></span></span>
+        {p.badge}
+      </p>
+    )}
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/75">{p.dateLine}</p>
+    <h1 class="head-xl max-w-5xl">{p.headline}</h1>
+    <p class="lede max-w-xl">{p.subhead}</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      {p.ctas.map((c) => <a href={c.href} class={btn[c.style]}>{c.label}</a>)}
+    </div>
+
+    {p.countdownTo && (
+      <div class="mt-2 flex flex-col items-center gap-2" data-countdown={p.countdownConfirmed ? p.countdownTo : ''}>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">{p.countdownLabel}</p>
+        <div class="grid grid-cols-4 gap-2">
+          {['Days', 'Hrs', 'Mins', 'Secs'].map((u) => (
+            <div class="min-w-16 rounded-sm border border-white/15 bg-ink/40 px-3 py-2">
+              <div class="font-display text-3xl font-bold tabular-nums" data-unit={u}>--</div>
+              <div class="text-[11px] uppercase tracking-widest text-white/60">{u}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  // Background loop: attach the right file after load; skip on reduced motion,
+  // Data Saver or slow connections; pause whenever the hero is off screen.
+  const video = document.getElementById('hero-video') as HTMLVideoElement | null;
+  if (video) {
+    const conn = (navigator as any).connection;
+    const skip =
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? '');
+    if (!skip) {
+      window.addEventListener('load', () => {
+        const mobile = matchMedia('(max-width: 767px)').matches;
+        const src = (mobile ? video.dataset.srcMobile : video.dataset.srcDesktop) || video.dataset.srcDesktop || video.dataset.srcMobile;
+        if (!src) return;
+        video.src = src;
+        video.addEventListener('playing', () => video.classList.remove('opacity-0'), { once: true });
+        const io = new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? video.play().catch(() => {}) : video.pause()));
+        io.observe(video);
+        document.addEventListener('visibilitychange', () => (document.hidden ? video.pause() : video.play().catch(() => {})));
+      });
+    }
+  }
+
+  // Countdown: shows dashes until the date is confirmed in site.json.
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const target = Date.parse(el.dataset.countdown || '');
+    if (!target) return;
+    const units = Object.fromEntries([...el.querySelectorAll<HTMLElement>('[data-unit]')].map((n) => [n.dataset.unit, n]));
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      const d = Math.max(0, target - Date.now());
+      units.Days.textContent = pad(Math.floor(d / 864e5));
+      units.Hrs.textContent = pad(Math.floor((d % 864e5) / 36e5));
+      units.Mins.textContent = pad(Math.floor((d % 36e5) / 6e4));
+      units.Secs.textContent = pad(Math.floor((d % 6e4) / 1e3));
+    };
+    tick();
+    setInterval(tick, 1000);
+  });
+</script>

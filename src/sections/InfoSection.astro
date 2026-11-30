@@ -1,0 +1,22 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import SplitBlock from '../components/SplitBlock.astro';
+import Accordion from '../components/Accordion.astro';
+import info from '../data/info.json';
+---
+<section id="info" class="section bg-maroon">
+  <div class="wrap flex flex-col gap-14">
+    <SplitBlock image={info.image} imageAlt="Inside the Roundhouse, London" aspect="aspect-[3/2]">
+      <SectionHeader eyebrow={info.eyebrow} title={info.title} body={info.body} />
+      <dl class="grid grid-cols-2 gap-6">
+        {info.facts.map((f) => (
+          <div><dt class="text-xs font-semibold uppercase tracking-widest text-white/60">{f.label}</dt><dd class="mt-1 font-display text-2xl font-bold">{f.value}</dd></div>
+        ))}
+      </dl>
+    </SplitBlock>
+    <div class="flex flex-col gap-6">
+      <h3 class="head-md">Questions</h3>
+      <Accordion items={info.faq} />
+    </div>
+  </div>
+</section>

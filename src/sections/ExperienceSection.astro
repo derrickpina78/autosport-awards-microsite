@@ -1,0 +1,12 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import MediaRail from '../components/MediaRail.astro';
+import exp from '../data/experience.json';
+const items = exp.items.map((e) => ({ title: e.name, text: e.text, tag: e.tag, image: e.image }));
+---
+<section id="experience" class="section bg-maroon overflow-hidden">
+  <div class="wrap flex flex-col gap-10">
+    <SectionHeader eyebrow={exp.eyebrow} title={exp.title} />
+    <MediaRail variant="experience" items={items} label="The night, start to finish" />
+  </div>
+</section>

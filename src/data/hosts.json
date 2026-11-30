@@ -1,0 +1,28 @@
+{
+  "eyebrow": "On stage",
+  "title": "Masters of ceremony",
+  "hosts": [
+    {
+      "role": "Show host",
+      "name": "Greg James",
+      "text": "BBC Radio 1 Breakfast host and co-host of The Fast and the Curious F1 podcast. Hosts a live show with a live band.",
+      "image": "/src/assets/images/host-greg-james.jpg"
+    },
+    {
+      "role": "Culinary curator",
+      "name": "Tom Kerridge",
+      "text": "2× Michelin star chef and lifelong motorsport fan. Three-course dinner.",
+      "image": "/src/assets/images/host-tom-kerridge.jpg"
+    }
+  ],
+  "presenters": [
+    "David Croft",
+    "Toni Cowan-Brown",
+    "Lissie Mackintosh & Bella James",
+    "Brandon Burgess",
+    "Jonathan Wheatley & Jeff Dodds",
+    "Susie Wolff",
+    "Jean Todt & Martin Brundle",
+    "Sir Jackie Stewart"
+  ]
+}

@@ -1,0 +1,24 @@
+---
+// Component 12 — Accordion. Native <details>, so it works with no JavaScript.
+// Also outputs FAQ structured data so search engines can show the answers.
+interface Item { q: string; a: string; }
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.filter((i) => !i.a.startsWith('[')).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+<div class="flex flex-col gap-2">
+  {items.map((it) => (
+    <details class="group card">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+        {it.q}
+        <span class="text-xl text-brand-soft transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="px-5 pb-5 text-white/75">{it.a.startsWith('[') ? <span class="placeholder-flag">{it.a}</span> : it.a}</p>
+    </details>
+  ))}
+</div>
+{ld.mainEntity.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}

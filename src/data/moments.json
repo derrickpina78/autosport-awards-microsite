@@ -1,0 +1,59 @@
+{
+  "eyebrow": "Moments & creators",
+  "title": "Overheard at the Awards",
+  "body": "From the red carpet to the stage to the Fan Zone, creators turned the night into a live feed for fans.",
+  "items": [
+    {
+      "title": "Matt & Tommy win Creator of the Year",
+      "handle": "@mattp1tommy",
+      "poster": "/src/assets/images/short-1.jpg",
+      "src": "",
+      "tag": "On stage"
+    },
+    {
+      "title": "Red carpet with Lissie",
+      "handle": "@lissiemackintosh",
+      "poster": "/src/assets/images/short-2.jpg",
+      "src": "",
+      "tag": "Red carpet"
+    },
+    {
+      "title": "Fan Zone interviews",
+      "handle": "@itsdanielmac",
+      "poster": "/src/assets/images/short-3.jpg",
+      "src": "",
+      "tag": "Fan Zone"
+    },
+    {
+      "title": "Norris: “I’m not done yet”",
+      "handle": "Autosport",
+      "poster": "/src/assets/images/short-4.jpg",
+      "src": "",
+      "tag": "Speeches"
+    },
+    {
+      "title": "The Paddock Project on the carpet",
+      "handle": "@itspaddockproject",
+      "poster": "/src/assets/images/short-5.jpg",
+      "src": "",
+      "tag": "Red carpet"
+    },
+    {
+      "title": "Behind the scenes in the kitchen",
+      "handle": "Autosport",
+      "poster": "/src/assets/images/short-6.jpg",
+      "src": "",
+      "tag": "Fan Zone"
+    }
+  ],
+  "creators": [
+    "Lissie Mackintosh",
+    "Daniel Mac",
+    "Full Time Formula",
+    "P1 with Matt & Tommy",
+    "Tiggy Valen",
+    "Misha Charoudin",
+    "Bella James",
+    "Sophie Milner"
+  ]
+}

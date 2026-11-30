@@ -1,0 +1,14 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import SplitBlock from '../components/SplitBlock.astro';
+import Quotes from '../components/Quotes.astro';
+import night from '../data/night.json';
+---
+<section id="night" class="section bg-maroon">
+  <div class="wrap">
+    <SplitBlock image={night.image} imageAlt="Lando Norris with the Autosport Champion trophy">
+      <SectionHeader eyebrow={night.eyebrow} title={night.title} body={night.body} />
+      <Quotes variant="single" items={[{ text: night.quote, by: night.quoteBy }]} />
+    </SplitBlock>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+// Component 11 — Lead form. Variants: partner (4 fields) · email (1 field).
+// Posts to `endpoint` (your CRM or form service). With no endpoint it says so
+// instead of pretending to send.
+interface Props { variant?: 'partner' | 'email'; title?: string; interests?: string[]; button: string; endpoint?: string; emailLabel?: string; id: string; }
+const { variant = 'partner', title, interests = [], button, endpoint = '', emailLabel = 'Work email', id } = Astro.props;
+const field = 'mt-1.5 block w-full min-h-12 rounded-sm border border-zinc-400 bg-white px-3 text-base text-ink';
+---
+{variant === 'partner' ? (
+  <form class="lead-form flex flex-col gap-4 rounded-md bg-white p-6 text-ink md:p-8" action={endpoint || undefined} method="post" data-endpoint={endpoint} novalidate>
+    {title && <p class="font-display text-2xl font-bold uppercase">{title}</p>}
+    <label class="text-sm font-semibold">Name<input class={field} type="text" name="name" autocomplete="name" required /></label>
+    <label class="text-sm font-semibold">Company<input class={field} type="text" name="company" autocomplete="organization" required /></label>
+    <label class="text-sm font-semibold">{emailLabel}<input class={field} type="email" name="email" autocomplete="email" required /></label>
+    <label class="text-sm font-semibold">Interested in
+      <select class={field} name="interest">{interests.map((o) => <option>{o}</option>)}</select>
+    </label>
+    <button type="submit" class="btn-primary w-full">{button}</button>
+    <p class="form-status text-sm" role="status" aria-live="polite"></p>
+  </form>
+) : (
+  <form class="lead-form flex w-full max-w-md flex-col gap-2 text-left sm:flex-row sm:flex-wrap sm:items-end" action={endpoint || undefined} method="post" data-endpoint={endpoint} novalidate>
+    <div class="flex-1">
+      <label for={`${id}-email`} class="mb-1.5 block text-sm text-white/70">{emailLabel}</label>
+      <input id={`${id}-email`} class="block min-h-12 w-full rounded-sm border border-white/30 bg-white/10 px-3 text-white placeholder:text-white/50" type="email" name="email" autocomplete="email" placeholder="Email address" required />
+    </div>
+    <button type="submit" class="btn-light">{button}</button>
+    <p class="form-status text-sm sm:basis-full" role="status" aria-live="polite"></p>
+  </form>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.lead-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.form-status')!;
+      if (!form.checkValidity()) { status.textContent = 'Please fill in every field with a valid email.'; return; }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) { status.textContent = 'This form is not connected yet. [Add the CRM endpoint in the content file.]'; return; }
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        status.textContent = res.ok ? 'Thanks. We’ll be in touch shortly.' : 'Something went wrong. Please try again.';
+        if (res.ok) form.reset();
+      } catch { status.textContent = 'Something went wrong. Please try again.'; }
+    });
+  });
+</script>

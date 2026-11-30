@@ -1,0 +1,16 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import CardGrid from '../components/CardGrid.astro';
+import hosts from '../data/hosts.json';
+const items = hosts.hosts.map((h) => ({ eyebrow: h.role, title: h.name, text: h.text, image: h.image }));
+---
+<section id="hosts" class="section">
+  <div class="wrap flex flex-col gap-10">
+    <SectionHeader eyebrow={hosts.eyebrow} title={hosts.title} />
+    <CardGrid variant="person" items={items} cols={2} />
+    <div class="flex flex-col gap-4">
+      <p class="eyebrow">2026 presenters</p>
+      <ul class="flex flex-wrap gap-2" role="list">{hosts.presenters.map((p) => <li class="chip">{p}</li>)}</ul>
+    </div>
+  </div>
+</section>

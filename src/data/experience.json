@@ -1,0 +1,42 @@
+{
+  "eyebrow": "The night, start to finish",
+  "title": "From the red carpet to the after-party",
+  "items": [
+    {
+      "tag": "Arrival",
+      "name": "Exclusive red carpet",
+      "text": "Drivers, team bosses and talent, hosted by Lissie Mackintosh.",
+      "image": "/src/assets/images/exp-red-carpet.jpg"
+    },
+    {
+      "tag": "Pre-show",
+      "name": "Cocktail hour",
+      "text": "Invitation-only lounge over the venue, with DJ Megan Fernandez.",
+      "image": "/src/assets/images/exp-cocktails.jpg"
+    },
+    {
+      "tag": "Dinner",
+      "name": "Michelin-star dining",
+      "text": "Three courses by Tom Kerridge.",
+      "image": "/src/assets/images/exp-dinner.jpg"
+    },
+    {
+      "tag": "The show",
+      "name": "Live, celebrity-hosted",
+      "text": "Greg James and a live band, plus a charity auction for the Grand Prix Trust.",
+      "image": "/src/assets/images/exp-show.jpg"
+    },
+    {
+      "tag": "For fans",
+      "name": "The Fan Zone",
+      "text": "Invited fans on the mezzanine, watching their votes play out live.",
+      "image": "/src/assets/images/exp-fan-zone.jpg"
+    },
+    {
+      "tag": "Late",
+      "name": "After-party",
+      "text": "DJ, cocktails, and the conversations that start the season.",
+      "image": "/src/assets/images/exp-after-party.jpg"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+// Component 09 — Logo wall. Variants: partners (larger) · media (smaller).
+import Logo from './Logo.astro';
+
+interface Item { name: string; logo: string; }
+interface Props { items: Item[]; variant?: 'partners' | 'media'; }
+const { items, variant = 'partners' } = Astro.props;
+const big = variant === 'partners';
+---
+<ul class:list={['grid gap-3', big ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-5']} role="list">
+  {items.map((it) => (
+    <li class:list={['flex items-center justify-center rounded-md border border-line bg-white/[0.03] px-4', big ? 'h-28' : 'h-20']}>
+      <Logo src={it.logo} alt={it.name} height={big ? 56 : 36} class:list={['w-auto max-w-[80%] object-contain opacity-90', big ? 'max-h-14' : 'max-h-9']} />
+    </li>
+  ))}
+</ul>

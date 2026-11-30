@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Brand tokens, sampled from the 2026 recap deck. */
+@theme {
+  --color-brand: #E30513;
+  --color-brand-dark: #B8040F;
+  --color-brand-soft: #FF5A63;   /* red that passes contrast for small text on dark */
+  --color-ink: #140405;          /* page background */
+  --color-maroon: #21080B;       /* section background */
+  --color-maroon-2: #2E0C11;     /* cards on maroon */
+  --color-line: rgb(255 255 255 / 0.12);
+
+  --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  html, body { overflow-x: clip; }
+  body { @apply bg-ink text-white font-sans antialiased; }
+  :focus-visible { outline: 2px solid var(--color-brand-soft); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+/* Reusable classes. @utility (not @layer) so they can be combined with @apply. */
+@utility wrap { @apply mx-auto w-full max-w-7xl px-5 md:px-10; }
+@utility section { @apply py-16 md:py-24; }
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70;
+  &::before { content: ""; @apply block h-0.5 w-7 bg-brand; }
+}
+@utility display { @apply font-display font-extrabold uppercase leading-[0.92] tracking-tight; }
+@utility head-xl { @apply display text-5xl md:text-7xl lg:text-8xl; }
+@utility head-lg { @apply display text-4xl md:text-6xl; }
+@utility head-md { @apply display text-2xl md:text-3xl; }
+@utility lede { @apply text-base md:text-lg leading-relaxed text-white/75; }
+
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 font-display text-base font-bold uppercase tracking-wider transition-colors; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark; }
+@utility btn-outline { @apply btn border border-white/40 text-white hover:border-white hover:bg-white/10; }
+@utility btn-light { @apply btn bg-white text-ink hover:bg-white/85; }
+
+@utility card { @apply overflow-hidden rounded-md border border-line bg-maroon-2; }
+@utility chip { @apply inline-flex min-h-8 items-center rounded-full border border-line px-3 text-sm text-white/80; }
+@utility placeholder-flag { @apply rounded-sm bg-yellow-300 px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-black; }

@@ -1,0 +1,16 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import MediaRail from '../components/MediaRail.astro';
+import moments from '../data/moments.json';
+const items = moments.items.map((m) => ({ title: m.title, text: m.handle, image: m.poster, video: m.src }));
+---
+<section id="moments" class="section overflow-hidden">
+  <div class="wrap flex flex-col gap-10">
+    <SectionHeader eyebrow={moments.eyebrow} title={moments.title} body={moments.body} />
+    <MediaRail variant="short" items={items} label="Clips from the night" />
+    <div class="flex flex-col gap-4">
+      <p class="eyebrow">Creators on the night</p>
+      <ul class="flex flex-wrap gap-2" role="list">{moments.creators.map((c) => <li class="chip">{c}</li>)}</ul>
+    </div>
+  </div>
+</section>

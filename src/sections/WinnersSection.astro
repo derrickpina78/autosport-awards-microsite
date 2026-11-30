@@ -1,0 +1,25 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import MediaRail from '../components/MediaRail.astro';
+import SplitBlock from '../components/SplitBlock.astro';
+import winners from '../data/winners.json';
+const rail = winners.items.map((w) => ({ title: w.name, text: w.award, image: w.image }));
+---
+<section id="winners" class="section bg-maroon overflow-hidden">
+  <div class="wrap flex flex-col gap-10">
+    <SectionHeader eyebrow={winners.eyebrow} title={winners.title} />
+    <MediaRail variant="winner" items={rail} label="2026 winners" />
+    <div class="mt-6 flex flex-col gap-16">
+      {winners.features.map((f, i) => (
+        <SplitBlock image={f.image} imageAlt={f.name} reverse={i % 2 === 1} aspect="aspect-[3/2]">
+          <p class="eyebrow">{f.eyebrow}</p>
+          <h3 class="head-lg">{f.name}</h3>
+          <p class="lede">{f.text}</p>
+          {f.clip
+            ? <button type="button" class="btn-outline self-start" data-player-src={f.clip}>Watch the moment</button>
+            : <p><span class="placeholder-flag">Acceptance clip not added yet</span></p>}
+        </SplitBlock>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Gallery",
+  "title": "Photos from the night",
+  "items": [
+    {
+      "image": "/src/assets/images/gal-1.jpg",
+      "caption": "The Roundhouse"
+    },
+    {
+      "image": "/src/assets/images/gal-2.jpg",
+      "caption": "Dinner service"
+    },
+    {
+      "image": "/src/assets/images/gal-3.jpg",
+      "caption": "On the red carpet"
+    },
+    {
+      "image": "/src/assets/images/gal-4.jpg",
+      "caption": "The DJ booth"
+    },
+    {
+      "image": "/src/assets/images/gal-5.jpg",
+      "caption": "On the carpet with Sky Sports"
+    },
+    {
+      "image": "/src/assets/images/gal-6.jpg",
+      "caption": "Cocktail hour"
+    },
+    {
+      "image": "/src/assets/images/gal-7.jpg",
+      "caption": "Guests arrive"
+    },
+    {
+      "image": "/src/assets/images/gal-8.jpg",
+      "caption": "Sir Jackie Stewart"
+    },
+    {
+      "image": "/src/assets/images/gal-9.jpg",
+      "caption": "The Heineken bar"
+    },
+    {
+      "image": "/src/assets/images/gal-10.jpg",
+      "caption": "Interviews"
+    },
+    {
+      "image": "/src/assets/images/gal-11.jpg",
+      "caption": "The room"
+    },
+    {
+      "image": "/src/assets/images/gal-12.jpg",
+      "caption": "The after-party"
+    }
+  ]
+}

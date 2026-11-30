@@ -1,0 +1,54 @@
+---
+// The page: site.json picks the phase, and the phase picks which sections
+// appear and in what order. Sections compose the 14 components; editors only
+// ever change the JSON in src/data.
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+import HeroSection from '../sections/HeroSection.astro';
+import VoteSection from '../sections/VoteSection.astro';
+import StatsSection from '../sections/StatsSection.astro';
+import FilmSection from '../sections/FilmSection.astro';
+import NightSection from '../sections/NightSection.astro';
+import ChaptersSection from '../sections/ChaptersSection.astro';
+import WinnersSection from '../sections/WinnersSection.astro';
+import HostsSection from '../sections/HostsSection.astro';
+import ExperienceSection from '../sections/ExperienceSection.astro';
+import MomentsSection from '../sections/MomentsSection.astro';
+import PartnerSection from '../sections/PartnerSection.astro';
+import PartnersSection from '../sections/PartnersSection.astro';
+import CoverageSection from '../sections/CoverageSection.astro';
+import GallerySection from '../sections/GallerySection.astro';
+import InfoSection from '../sections/InfoSection.astro';
+import CtaSection from '../sections/CtaSection.astro';
+
+const sections = {
+  hero: HeroSection, vote: VoteSection, stats: StatsSection, film: FilmSection, night: NightSection,
+  chapters: ChaptersSection, winners: WinnersSection, hosts: HostsSection, experience: ExperienceSection,
+  moments: MomentsSection, partner: PartnerSection, partners: PartnersSection, coverage: CoverageSection,
+  gallery: GallerySection, info: InfoSection, cta: CtaSection,
+} as const;
+type SectionId = keyof typeof sections;
+
+const phase = site.phase as keyof typeof site.sectionOrder;
+const order = site.sectionOrder[phase] as SectionId[];
+const unknown = order.filter((id) => !(id in sections));
+if (unknown.length) throw new Error(`Unknown section id(s) in site.json sectionOrder.${phase}: ${unknown.join(', ')}`);
+
+const navAll = [
+  { id: 'vote', href: '#vote', label: 'Fan Vote' },
+  { id: 'chapters', href: '#awards', label: 'The Awards' },
+  { id: 'winners', href: '#winners', label: 'Winners' },
+  { id: 'moments', href: '#moments', label: 'Moments' },
+  { id: 'partner', href: '#partner', label: 'Partners' },
+  { id: 'info', href: '#info', label: 'Event Info' },
+];
+const nav = navAll.filter((n) => order.includes(n.id as SectionId));
+const secondaryCta = phase === 'voting' ? { href: '#vote', label: 'Vote' } : undefined;
+---
+<Base nav={nav} primaryCta={{ href: '#partner', label: 'Partner with us' }} secondaryCta={secondaryCta}>
+  {order.map((id) => {
+    const Section = sections[id];
+    return <Section />;
+  })}
+</Base>

@@ -1,0 +1,75 @@
+---
+// Component 07 — Media rail. Swipe on touch, arrows on desktop (Swiper).
+// Card variants: winner (3:4) · experience (4:5) · short (9:16, opens the shared player).
+import Img from './Img.astro';
+
+type Variant = 'winner' | 'experience' | 'short';
+interface Item { title: string; text?: string; tag?: string; image: string; video?: string; }
+interface Props { items: Item[]; variant: Variant; label: string; }
+const { items, variant, label } = Astro.props;
+const aspect = { winner: 'aspect-[3/4]', experience: 'aspect-[4/5]', short: 'aspect-[9/16]' }[variant];
+// "!" because Swiper's own CSS (unlayered) would otherwise force every slide to 100% width.
+const slideW = { winner: 'w-[70%]! sm:w-[40%]! lg:w-[23%]!', experience: 'w-[80%]! sm:w-[45%]! lg:w-[30%]!', short: 'w-[60%]! sm:w-[32%]! lg:w-[18%]!' }[variant];
+---
+<div class="media-rail relative" data-variant={variant}>
+  <div class="mb-4 hidden justify-end gap-2 md:flex">
+    <button type="button" class="rail-prev flex h-11 w-11 items-center justify-center rounded-full border border-line hover:border-white disabled:opacity-30" aria-label={`Previous: ${label}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+    <button type="button" class="rail-next flex h-11 w-11 items-center justify-center rounded-full border border-line hover:border-white disabled:opacity-30" aria-label={`Next: ${label}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
+  </div>
+  <div class="swiper overflow-visible!" aria-label={label}>
+    <ul class="swiper-wrapper" role="list">
+      {items.map((it) => (
+        <li class:list={['swiper-slide h-auto!', slideW]}>
+          {variant === 'short' ? (
+            <button type="button" class="group block w-full text-left" data-player-src={it.video || ''} data-player-title={it.title}>
+              <div class:list={['relative overflow-hidden rounded-md', aspect]}>
+                <Img src={it.image} alt="" sizes="(min-width: 1024px) 18vw, 60vw" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span class="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-ink/80 via-transparent">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-full bg-brand" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  </span>
+                </span>
+              </div>
+              <p class="mt-3 font-semibold leading-snug">{it.title}</p>
+              {it.text && <p class="text-sm text-white/60">{it.text}</p>}
+            </button>
+          ) : (
+            <article class="card flex h-full flex-col">
+              <div class:list={['relative overflow-hidden', aspect]}>
+                <Img src={it.image} alt={variant === 'winner' ? it.title : ''} sizes="(min-width: 1024px) 25vw, 70vw" class="h-full w-full object-cover" />
+              </div>
+              <div class="flex flex-col gap-1.5 p-4">
+                {it.tag && <p class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-soft">{it.tag}</p>}
+                <h3 class="font-display text-xl font-bold uppercase leading-tight">{it.title}</h3>
+                {it.text && <p class="text-sm leading-relaxed text-white/70">{it.text}</p>}
+              </div>
+            </article>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation, A11y, Keyboard } from 'swiper/modules';
+  import 'swiper/css';
+
+  document.querySelectorAll<HTMLElement>('.media-rail').forEach((rail) => {
+    const el = rail.querySelector<HTMLElement>('.swiper');
+    if (!el) return;
+    new Swiper(el, {
+      modules: [Navigation, A11y, Keyboard],
+      slidesPerView: 'auto',
+      spaceBetween: 16,
+      keyboard: { enabled: true, onlyInViewport: true },
+      navigation: { prevEl: rail.querySelector<HTMLElement>('.rail-prev'), nextEl: rail.querySelector<HTMLElement>('.rail-next') },
+      breakpoints: { 1024: { spaceBetween: 20 } },
+    });
+  });
+</script>

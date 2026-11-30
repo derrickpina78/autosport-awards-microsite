@@ -1,0 +1,25 @@
+---
+// Component 14 — CTA band. Full-width call to action.
+// Variants: with a quote (pass `quote`) · plain. Buttons and sign-up go in the default slot.
+import Img from './Img.astro';
+
+interface Props { title?: string; quote?: string; by?: string; image?: string; }
+const { title, quote, by, image } = Astro.props;
+---
+<section class="relative isolate overflow-hidden py-24 md:py-32">
+  {image && (
+    <div class="absolute inset-0 -z-10">
+      <Img src={image} alt="" class="h-full w-full object-cover object-top" />
+      <div class="absolute inset-0 bg-ink/80"></div>
+    </div>
+  )}
+  <div class="wrap flex flex-col items-center gap-6 text-center">
+    {quote ? (
+      <figure class="flex flex-col items-center gap-3">
+        <blockquote class="head-xl">“{quote}”</blockquote>
+        {by && <figcaption class="text-white/70">{by}</figcaption>}
+      </figure>
+    ) : title && <h2 class="head-xl">{title}</h2>}
+    <slot />
+  </div>
+</section>

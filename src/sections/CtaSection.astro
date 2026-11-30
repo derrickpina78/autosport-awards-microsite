@@ -1,0 +1,11 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import LeadForm from '../components/LeadForm.astro';
+import cta from '../data/cta.json';
+---
+<div id="updates">
+  <CtaBand quote={cta.quote} by={cta.by} image={cta.image}>
+    <a href="#partner" class="btn-primary">Partner with us</a>
+    <LeadForm id="updates-form" variant="email" button="Sign up" emailLabel={cta.signupLabel} />
+  </CtaBand>
+</div>

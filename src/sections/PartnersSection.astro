@@ -1,0 +1,11 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import LogoWall from '../components/LogoWall.astro';
+import partners from '../data/partners.json';
+---
+<section id="partners" class="section">
+  <div class="wrap flex flex-col gap-8">
+    <SectionHeader eyebrow={partners.eyebrow} title="Thank you to our partners" size="md" />
+    <LogoWall items={partners.items} variant="partners" />
+  </div>
+</section>

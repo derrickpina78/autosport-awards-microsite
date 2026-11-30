@@ -1,0 +1,15 @@
+---
+// Component 03 — Stat strip. 3–4 big numbers.
+interface Stat { value: string; label: string; flag?: string; }
+interface Props { items: Stat[]; }
+const { items } = Astro.props;
+---
+<ul class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4" role="list">
+  {items.map((s) => (
+    <li class="border-l-2 border-brand pl-5">
+      <p class="font-display text-5xl font-extrabold tracking-tight md:text-6xl">{s.value}</p>
+      <p class="mt-1 text-sm text-white/70">{s.label}</p>
+      {s.flag && <p class="mt-2"><span class="placeholder-flag">{s.flag}</span></p>}
+    </li>
+  ))}
+</ul>

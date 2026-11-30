@@ -1,0 +1,24 @@
+---
+import SectionHeader from '../components/SectionHeader.astro';
+import CardGrid from '../components/CardGrid.astro';
+import TierCards from '../components/TierCards.astro';
+import LeadForm from '../components/LeadForm.astro';
+import partner from '../data/partner.json';
+const cases = partner.cases.map((c) => ({ title: c.name, text: c.text, image: c.image }));
+---
+<section id="partner" class="section relative bg-gradient-to-b from-maroon-2 to-ink">
+  <div class="wrap flex flex-col gap-12">
+    <SectionHeader eyebrow={partner.eyebrow} title={partner.title} body={partner.body} />
+    <div class="flex flex-col gap-5">
+      <p class="eyebrow">2026 partner moments</p>
+      <CardGrid variant="case" items={cases} cols={3} mobile="scroll" />
+    </div>
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="flex flex-col gap-5">
+        <p class="eyebrow">Opportunities for 2027</p>
+        <TierCards items={partner.tiers} note={partner.tiersNote} />
+      </div>
+      <LeadForm id="partner-form" variant="partner" title={partner.form.title} interests={partner.form.interests} button={partner.form.button} endpoint={partner.form.endpoint} />
+    </div>
+  </div>
+</section>

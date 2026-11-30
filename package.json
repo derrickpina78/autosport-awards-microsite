@@ -1,0 +1,20 @@
+{
+  "name": "autosport-awards-microsite",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "5.3.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "^7.4.13",
+    "glightbox": "3.3.1",
+    "node": "^27.0.0-alpha.0.1.1",
+    "swiper": "14.4.0",
+    "tailwindcss": "4.3.5"
+  }
+}
