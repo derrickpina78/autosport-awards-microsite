@@ -4,20 +4,19 @@ import site from '../data/site.json';
 import hero from '../data/hero.json';
 
 const phase = site.phase as 'announce' | 'voting' | 'show' | 'recap';
-const partner = { label: 'Partner with us', href: '#partner', style: 'outline' as const };
+// Hero is kept minimal: no buttons, no visible countdown label (screen readers still get one).
 const byPhase = {
-  announce: { badge: undefined, ctas: [{ ...partner, style: 'primary' as const }, { label: 'Get updates', href: '#updates', style: 'outline' as const }], countdownTo: site.showDate, countdownLabel: 'The show starts in' },
-  voting: { badge: `Fan vote is open · closes ${site.votingClosesLabel}`, ctas: [{ label: 'Vote now', href: '#vote', style: 'primary' as const }, partner], countdownTo: site.votingClosesAt, countdownLabel: 'Voting closes in' },
-  show: { badge: 'Live tonight', ctas: [{ label: 'Follow live', href: '#moments', style: 'primary' as const }, partner], countdownTo: undefined, countdownLabel: undefined },
-  recap: { badge: undefined, ctas: [{ label: 'Watch the highlights', href: '#film', style: 'primary' as const }, partner], countdownTo: undefined, countdownLabel: undefined },
+  announce: { badge: undefined, countdownTo: site.showDate },
+  voting: { badge: undefined, countdownTo: site.showDate },
+  show: { badge: 'Live tonight', countdownTo: undefined },
+  recap: { badge: undefined, countdownTo: undefined },
 }[phase];
 ---
 <Hero
   logo={site.logo} logoAlt={site.eventName}
   badge={byPhase.badge}
-  dateLine={`${site.showDateLabel} · ${site.venueLabel} · ${site.edition}`}
+  dateLine={`${site.showDateLabel} · ${site.venueLabel}`}
   headline={hero.headline} subhead={hero.subhead}
   poster={hero.poster} videoDesktop={hero.videoDesktop} videoMobile={hero.videoMobile}
-  ctas={byPhase.ctas}
-  countdownTo={byPhase.countdownTo} countdownLabel={byPhase.countdownLabel} countdownConfirmed={site.datesConfirmed}
+  countdownTo={byPhase.countdownTo} countdownLabel="Countdown to the show" countdownConfirmed={site.datesConfirmed}
 />

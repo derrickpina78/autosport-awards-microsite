@@ -56,20 +56,6 @@ const slideW = { winner: 'w-[70%]! sm:w-[40%]! lg:w-[23%]!', experience: 'w-[80%
 </div>
 
 <script>
-  import Swiper from 'swiper';
-  import { Navigation, A11y, Keyboard } from 'swiper/modules';
-  import 'swiper/css';
-
-  document.querySelectorAll<HTMLElement>('.media-rail').forEach((rail) => {
-    const el = rail.querySelector<HTMLElement>('.swiper');
-    if (!el) return;
-    new Swiper(el, {
-      modules: [Navigation, A11y, Keyboard],
-      slidesPerView: 'auto',
-      spaceBetween: 16,
-      keyboard: { enabled: true, onlyInViewport: true },
-      navigation: { prevEl: rail.querySelector<HTMLElement>('.rail-prev'), nextEl: rail.querySelector<HTMLElement>('.rail-next') },
-      breakpoints: { 1024: { spaceBetween: 20 } },
-    });
-  });
+  import { initRails } from '../lib/rail';
+  initRails('.media-rail');
 </script>

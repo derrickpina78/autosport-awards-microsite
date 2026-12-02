@@ -1,0 +1,11 @@
+---
+// Divider that opens the look-back part of the page. Everything after it in
+// sectionOrder is about the previous edition.
+import SectionHeader from '../components/SectionHeader.astro';
+import lookback from '../data/lookback.json';
+---
+<section id="lookback" class="section bg-gradient-to-b from-maroon to-ink pt-24 pb-4 md:pt-32 md:pb-8">
+  <div class="wrap">
+    <SectionHeader eyebrow={lookback.eyebrow} title={lookback.title} body={lookback.body || undefined} align="center" size="xl" />
+  </div>
+</section>

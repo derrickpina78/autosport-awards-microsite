@@ -1,6 +1,7 @@
 ---
 import SectionHeader from '../components/SectionHeader.astro';
 import CardGrid from '../components/CardGrid.astro';
+import Logo from '../components/Logo.astro';
 import site from '../data/site.json';
 import vote from '../data/vote.json';
 
@@ -12,19 +13,18 @@ const items = vote.categories.map((c) => {
     title: c.name,
     image: c.image,
     badge: c.presentedBy || undefined,
-    lines: voting ? c.nominees : undefined,
-    text: showWinner ? `Winner: ${c.winner}` : phase === 'show' ? 'Revealed live tonight.' : undefined,
+    text: showWinner ? `Winner: ${c.winner}` : phase === 'show' ? 'Revealed live tonight.' : voting && c.note ? c.note : undefined,
     action: voting ? { label: 'Vote', href: `${site.voteUrl}#${c.slug}` } : undefined,
-    footnote: `2026 winner: ${c.winner2026}`,
   };
 });
 const title = voting ? vote.title : phase === 'recap' ? 'The fan vote winners' : 'The fan vote';
 ---
-<section id="vote" class="section bg-maroon">
+<section id="vote" class="section bg-maroon overflow-hidden">
   <div class="wrap flex flex-col gap-10">
-    <SectionHeader eyebrow={voting ? `${vote.eyebrow} · closes ${site.votingClosesLabel}` : 'For the fans'} title={title} body={vote.body}>
+    <SectionHeader eyebrow={voting ? undefined : 'For the fans'} title={title} body={vote.body}>
+      {voting && <Logo slot="eyebrow" src={vote.logo} alt={vote.logoAlt} height={96} class="h-16 w-auto self-start md:h-24" />}
       {voting && <a slot="action" href={site.voteUrl} class="btn-primary">Vote in all categories</a>}
     </SectionHeader>
-    <CardGrid variant="category" items={items} cols={4} mobile="scroll" />
+    <CardGrid variant="category" items={items} layout="carousel" label="Fan vote categories" />
   </div>
 </section>

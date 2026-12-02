@@ -9,9 +9,14 @@
   --color-maroon: #21080B;       /* section background */
   --color-maroon-2: #2E0C11;     /* cards on maroon */
   --color-line: rgb(255 255 255 / 0.12);
+  --color-paper: #ECE5E4;         /* warm light panel (partner form) */
+  --color-paper-field: #FAF7F6;   /* inputs on paper */
+  --color-paper-line: #8F8281;    /* input borders on paper (3:1+) */
+  --color-paper-ink: #4A3B3C;     /* labels on paper */
 
   --font-display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-quote: "Bitter Variable", Georgia, serif;
 }
 
 @layer base {
@@ -32,10 +37,14 @@
   @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70;
   &::before { content: ""; @apply block h-0.5 w-7 bg-brand; }
 }
-@utility display { @apply font-display font-extrabold uppercase leading-[0.92] tracking-tight; }
-@utility head-xl { @apply display text-5xl md:text-7xl lg:text-8xl; }
-@utility head-lg { @apply display text-4xl md:text-6xl; }
-@utility head-md { @apply display text-2xl md:text-3xl; }
+/* Centered eyebrow: matching rule on both sides. Negative margin cancels the trailing letter-spacing. */
+@utility eyebrow-center {
+  &::after { content: ""; @apply -ml-[0.2em] block h-0.5 w-7 bg-brand; }
+}
+@utility display { @apply font-display font-extrabold uppercase leading-[0.92] tracking-tight text-balance; }
+@utility head-xl { @apply display text-5xl md:text-6xl lg:text-7xl; }
+@utility head-lg { @apply display text-4xl md:text-5xl; }
+@utility head-md { @apply display text-2xl; }
 @utility lede { @apply text-base md:text-lg leading-relaxed text-white/75; }
 
 @utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 font-display text-base font-bold uppercase tracking-wider transition-colors; }

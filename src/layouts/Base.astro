@@ -1,15 +1,16 @@
 ---
-// Page shell: fonts, nav, footer, the mobile sticky CTA bar and the shared
+// Page shell: fonts, nav, footer and the shared
 // clip player. Fixed site parts, not counted in the 14 components.
 import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+import '@fontsource-variable/bitter/wght-italic.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import site from '../data/site.json';
 
 interface NavLink { href: string; label: string; }
-interface Props { nav: NavLink[]; primaryCta: NavLink; secondaryCta?: NavLink; }
-const { nav, primaryCta, secondaryCta } = Astro.props;
+interface Props { nav: NavLink[]; primaryCta: NavLink; }
+const { nav, primaryCta } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -53,9 +54,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </nav>
     </header>
 
-    <main id="main"><slot /></main>
+    <!-- Light divider between sections (not above the hero, and not under the "Looking back" heading, which leads into the next section). -->
+    <main id="main" class="[&>*+*]:border-t [&>*+*]:border-line [&>:is(#lookback,:has(>#lookback))+*]:border-t-0"><slot /></main>
 
-    <footer class="border-t border-line bg-maroon py-12 pb-28 md:pb-12">
+    <footer class="border-t border-line bg-maroon py-12">
       <div class="wrap flex flex-col justify-between gap-8 md:flex-row md:items-center">
         <div class="flex items-center gap-6">
           <Logo src={site.logo} alt={site.eventName} height={48} class="h-12 w-auto" />
@@ -70,12 +72,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </ul>
       </div>
     </footer>
-
-    <!-- Mobile sticky CTA: appears after the hero, hides over the partner section. -->
-    <div id="sticky-cta" class="fixed inset-x-0 bottom-0 z-40 flex translate-y-full gap-2 border-t border-line bg-ink/95 p-3 transition-transform duration-300 md:hidden" aria-hidden="true">
-      <a href={primaryCta.href} class="btn-primary flex-1" tabindex="-1">{primaryCta.label}</a>
-      {secondaryCta && <a href={secondaryCta.href} class="btn-outline" tabindex="-1">{secondaryCta.label}</a>}
-    </div>
 
     <!-- Shared clip player: one video element for every clip on the page. -->
     <dialog id="player" class="m-auto w-[min(92vw,420px)] bg-transparent p-0 backdrop:bg-black/85" aria-label="Video player">
@@ -99,20 +95,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
       menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-      // Sticky mobile CTA.
-      const bar = document.getElementById('sticky-cta')!;
-      const hero = document.getElementById('top');
-      const partner = document.getElementById('partner');
-      let pastHero = false, overPartner = false;
-      const sync = () => {
-        const show = pastHero && !overPartner;
-        bar.classList.toggle('translate-y-full', !show);
-        bar.setAttribute('aria-hidden', String(!show));
-        bar.querySelectorAll('a').forEach((a) => (a.tabIndex = show ? 0 : -1));
-      };
-      if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }).observe(hero);
-      if (partner) new IntersectionObserver(([e]) => { overPartner = e.isIntersecting; sync(); }).observe(partner);
-
       // Shared player: created on open, emptied on close, one clip at a time.
       const dlg = document.getElementById('player') as HTMLDialogElement;
       const vid = document.getElementById('player-video') as HTMLVideoElement;
@@ -123,6 +105,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         const src = t.dataset.playerSrc;
         vid.classList.toggle('hidden', !src);
         msg.classList.toggle('hidden', !!src);
+        document.querySelectorAll('video').forEach((o) => { if (o !== vid && !o.muted) o.pause(); });
         if (src) { vid.src = src; vid.play().catch(() => {}); }
         dlg.showModal();
       });

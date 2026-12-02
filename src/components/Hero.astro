@@ -7,13 +7,15 @@ import Logo from './Logo.astro';
 interface Cta { label: string; href: string; style: 'primary' | 'outline' | 'light'; }
 interface Props {
   logo: string; logoAlt: string;
-  badge?: string; dateLine: string; headline: string; subhead: string;
+  badge?: string; dateLine: string; headline?: string; subhead: string;
   poster: string; videoDesktop?: string; videoMobile?: string;
-  ctas: Cta[];
+  ctas?: Cta[];
   countdownTo?: string; countdownLabel?: string; countdownConfirmed?: boolean;
 }
 const p = Astro.props;
 const btn = { primary: 'btn-primary', outline: 'btn-outline', light: 'btn-light' };
+// With no headline, the logo is the page's h1.
+const LogoWrap = p.headline ? 'div' : 'h1';
 ---
 <section id="top" class="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-16">
   <div class="absolute inset-0 -z-10">
@@ -30,7 +32,9 @@ const btn = { primary: 'btn-primary', outline: 'btn-outline', light: 'btn-light'
   </div>
 
   <div class="wrap flex flex-col items-center gap-6 text-center">
-    <Logo src={p.logo} alt={p.logoAlt} height={120} class="h-24 w-auto md:h-32" />
+    <LogoWrap class="w-full">
+      <Logo src={p.logo} alt={p.logoAlt} height={260} priority sizes="(min-width: 1024px) 30rem, (min-width: 768px) 26rem, 19rem" class="mx-auto h-auto w-[min(100%,19rem)] md:w-[26rem] lg:w-[30rem]" />
+    </LogoWrap>
     {p.badge && (
       <p class="inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-1.5 font-display text-sm font-bold uppercase tracking-[0.18em]">
         <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-brand"></span></span>
@@ -38,15 +42,16 @@ const btn = { primary: 'btn-primary', outline: 'btn-outline', light: 'btn-light'
       </p>
     )}
     <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/75">{p.dateLine}</p>
-    <h1 class="head-xl max-w-5xl">{p.headline}</h1>
+    {p.headline && <h1 class="head-xl max-w-5xl">{p.headline}</h1>}
     <p class="lede max-w-xl">{p.subhead}</p>
-    <div class="flex flex-wrap justify-center gap-3">
-      {p.ctas.map((c) => <a href={c.href} class={btn[c.style]}>{c.label}</a>)}
-    </div>
+    {p.ctas?.length ? (
+      <div class="flex flex-wrap justify-center gap-3">
+        {p.ctas.map((c) => <a href={c.href} class={btn[c.style]}>{c.label}</a>)}
+      </div>
+    ) : null}
 
     {p.countdownTo && (
-      <div class="mt-2 flex flex-col items-center gap-2" data-countdown={p.countdownConfirmed ? p.countdownTo : ''}>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">{p.countdownLabel}</p>
+      <div class="mt-2 flex flex-col items-center gap-2" data-countdown={p.countdownConfirmed ? p.countdownTo : ''} role="timer" aria-label={p.countdownLabel}>
         <div class="grid grid-cols-4 gap-2">
           {['Days', 'Hrs', 'Mins', 'Secs'].map((u) => (
             <div class="min-w-16 rounded-sm border border-white/15 bg-ink/40 px-3 py-2">

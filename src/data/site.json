@@ -16,6 +16,7 @@
       "film",
       "night",
       "chapters",
+      "powerindex",
       "winners",
       "hosts",
       "experience",
@@ -30,25 +31,26 @@
     "voting": [
       "hero",
       "vote",
-      "stats",
+      "partner",
+      "info",
+      "chapters",
+      "lookback",
       "film",
       "night",
-      "chapters",
+      "powerindex",
       "winners",
       "hosts",
       "experience",
       "moments",
-      "partner",
-      "partners",
-      "coverage",
       "gallery",
-      "info",
-      "cta"
+      "coverage",
+      "partners"
     ],
     "show": [
       "hero",
       "vote",
       "moments",
+      "powerindex",
       "winners",
       "hosts",
       "experience",
@@ -63,6 +65,7 @@
       "hero",
       "stats",
       "film",
+      "powerindex",
       "winners",
       "moments",
       "night",
@@ -82,7 +85,7 @@
   "footerLogo": "/src/assets/logos/motorsport-network.png",
   "seo": {
     "title": "Autosport Awards 2027 · Vote now",
-    "description": "Racing's defining night returns in January 2027. Vote in the Autosport Awards fan vote, and partner with the night motorsport celebrates its best."
+    "description": "Racing's defining night returns on February 3, 2027. Vote in the Autosport Awards fan vote, and partner with the night motorsport celebrates its best."
   },
-  "datesConfirmed": false
+  "datesConfirmed": true
 }

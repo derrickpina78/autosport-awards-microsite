@@ -1,0 +1,21 @@
+---
+// The 2026 guest list highlights ("The power index" slide in the recap deck).
+import SectionHeader from '../components/SectionHeader.astro';
+import SplitBlock from '../components/SplitBlock.astro';
+import pi from '../data/powerindex.json';
+---
+<section id="power-index" class="section">
+  <div class="wrap flex flex-col gap-10 md:gap-14">
+    <SectionHeader eyebrow={pi.eyebrow} title={pi.title} body={pi.body} />
+    <SplitBlock image={pi.image} imageAlt={pi.imageAlt} reverse aspect="aspect-[4/3]">
+      <ul class="columns-2 gap-x-6 md:gap-x-10" role="list">
+        {pi.people.map((p) => (
+          <li class="mb-5 break-inside-avoid">
+            <p class="font-display text-base font-extrabold uppercase leading-tight tracking-tight md:text-lg">{p.name}</p>
+            <p class="mt-0.5 text-sm text-white/65">{p.role}</p>
+          </li>
+        ))}
+      </ul>
+    </SplitBlock>
+  </div>
+</section>

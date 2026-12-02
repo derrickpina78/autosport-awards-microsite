@@ -1,3 +1,11 @@
 rsync -avz --progress \
   --exclude='node_modules' \
   . derpinmotor@iad1-shared-e1-16.dreamhost.com:/home/derpinmotor/autosportawards.derrickpina.com
+
+
+
+
+  npx netlify deploy --prod
+
+
+  

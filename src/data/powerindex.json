@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Who was in the room",
+  "title": "The power index",
+  "body": "Over 400 of racing’s most consequential names filled the room, spanning competition, industry and culture.",
+  "image": "/src/assets/images/gal-7.jpg",
+  "imageAlt": "Guests at a dinner table at the Autosport Awards 2026",
+  "people": [
+    { "name": "Lando Norris", "role": "McLaren F1" },
+    { "name": "Isack Hadjar", "role": "Red Bull F1" },
+    { "name": "Susie Wolff", "role": "F1 Academy" },
+    { "name": "Martin Brundle", "role": "Sky Sports" },
+    { "name": "Andrea Stella", "role": "McLaren Racing" },
+    { "name": "Allan McNish", "role": "3x Le Mans winner" },
+    { "name": "Jean Todt", "role": "Former FIA Principal" },
+    { "name": "Katharina Nowak", "role": "President, Miami GP" },
+    { "name": "Lissie Mackintosh", "role": "F1 presenter" },
+    { "name": "Ross Brawn", "role": "16x F1 champion" },
+    { "name": "Sir Jackie Stewart", "role": "Ex-F1 driver" },
+    { "name": "Jonathan Wheatley", "role": "Audi F1" },
+    { "name": "David Croft", "role": "F1 TV" },
+    { "name": "Doriane Pin", "role": "F1 Academy" },
+    { "name": "Taylor Barnard", "role": "DS Penske Formula E" },
+    { "name": "Max Guenther", "role": "Formula E" },
+    { "name": "Derek Warwick", "role": "Ex-Le Mans driver" },
+    { "name": "Scott Prime", "role": "NASCAR" }
+  ]
+}

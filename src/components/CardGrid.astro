@@ -2,6 +2,7 @@
 // Component 06 — Card grid. One card shell, 2–4 columns.
 // Card variants: category · text · person · case.
 // mobile="scroll": cards swipe sideways on phones (CSS scroll-snap, no JS), grid from 640px up.
+// layout="carousel": a Swiper rail at every width (arrows from md up), same cards; needs `label`.
 import Img from './Img.astro';
 
 type Variant = 'category' | 'text' | 'person' | 'case';
@@ -15,21 +16,41 @@ interface Item {
   badge?: string;             // category: "Presented by …"
   action?: { label: string; href: string };
 }
-interface Props { items: Item[]; variant: Variant; cols?: 2 | 3 | 4; mobile?: 'stack' | 'scroll'; }
-const { items, variant, cols = 3, mobile = 'stack' } = Astro.props;
-const scroll = mobile === 'scroll';
+interface Props { items: Item[]; variant: Variant; cols?: 2 | 3 | 4; mobile?: 'stack' | 'scroll'; layout?: 'grid' | 'carousel'; label?: string; }
+const { items, variant, cols = 3, mobile = 'stack', layout = 'grid', label = '' } = Astro.props;
+const carousel = layout === 'carousel';
+const scroll = !carousel && mobile === 'scroll';
+// Carousel slide widths. "!" because Swiper's own CSS would force 100% width.
+const slideW = 'w-[82%]! sm:w-[45%]! lg:w-[30%]!';
 const colClass = { 2: 'md:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols];
 const imgSizes = { 2: '(min-width: 768px) 50vw, 100vw', 3: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', 4: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' }[cols];
 ---
-<ul class:list={[scroll ? '-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0' : 'grid', 'gap-4 md:gap-5', colClass]} role="list">
+<div class:list={[carousel && 'card-rail relative']}>
+{carousel && (
+  <div class="mb-4 hidden justify-end gap-2 md:flex">
+    <button type="button" class="rail-prev flex h-11 w-11 items-center justify-center rounded-full border border-line hover:border-white disabled:opacity-30" aria-label={`Previous: ${label}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+    </button>
+    <button type="button" class="rail-next flex h-11 w-11 items-center justify-center rounded-full border border-line hover:border-white disabled:opacity-30" aria-label={`Next: ${label}`}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+    </button>
+  </div>
+)}
+<div class:list={[carousel && 'swiper overflow-visible!']} aria-label={carousel ? label : undefined}>
+<ul class:list={carousel ? 'swiper-wrapper' : [scroll ? '-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0' : 'grid', 'gap-4 md:gap-5', colClass]} role="list">
   {items.map((it) => (
-    <li class:list={['card flex', variant === 'person' ? 'flex-col sm:flex-row' : 'flex-col', scroll && 'w-[82%] shrink-0 snap-start sm:w-auto']}>
+    <li class:list={['card flex', variant === 'person' ? 'flex-col sm:flex-row' : 'flex-col', scroll && 'w-[82%] shrink-0 snap-start sm:w-auto', carousel && ['swiper-slide h-auto!', slideW]]}>
       {it.image && (
         <div class:list={[
           'relative shrink-0 overflow-hidden',
           variant === 'person' ? 'aspect-[4/5] sm:aspect-auto sm:w-2/5' : variant === 'category' ? 'aspect-[16/10]' : 'aspect-[4/3]',
         ]}>
           <Img src={it.image} alt="" sizes={imgSizes} class="h-full w-full object-cover" />
+        </div>
+      )}
+      {!it.image && variant === 'category' && (
+        <div class="flex aspect-[16/10] shrink-0 items-center justify-center bg-gradient-to-br from-maroon-2 to-ink" aria-hidden="true">
+          <span class="placeholder-flag">Photo needed</span>
         </div>
       )}
       <div class="flex flex-1 flex-col gap-3 p-5 md:p-6">
@@ -52,3 +73,10 @@ const imgSizes = { 2: '(min-width: 768px) 50vw, 100vw', 3: '(min-width: 1024px) 
     </li>
   ))}
 </ul>
+</div>
+</div>
+
+<script>
+  import { initRails } from '../lib/rail';
+  initRails('.card-rail');
+</script>

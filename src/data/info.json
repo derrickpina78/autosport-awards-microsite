@@ -1,16 +1,16 @@
 {
-  "eyebrow": "Event info",
+  "eyebrow": "2027 event info",
   "title": "The Roundhouse, London",
-  "body": "Built in 1846 as a railway turntable shed, rocked by Hendrix, Bowie and The Doors, and now a modern performance space. [Confirm the 2027 venue.]",
-  "image": "/src/assets/images/venue-roundhouse.jpg",
+  "body": "Built in 1846 as a railway turntable shed, rocked by Hendrix, Bowie and The Doors, and now a modern performance space.",
+  "image": "/src/assets/images/roundhouse-exterior.jpg",
   "facts": [
     {
       "label": "Date",
-      "value": "[Day] January 2027"
+      "value": "February 3, 2027 · 7 PM"
     },
     {
       "label": "Dress code",
-      "value": "[Black tie]"
+      "value": "Black tie"
     }
   ],
   "faq": [

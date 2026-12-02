@@ -1,18 +1,56 @@
 ---
-// Component 11 — Lead form. Variants: partner (4 fields) · email (1 field).
+// Component 11 — Lead form. Variants: partner (4 fields) · email (1 field) ·
+// contact (no form: steps + an email button that opens the visitor's mail app).
 // Posts to `endpoint` (your CRM or form service). With no endpoint it says so
 // instead of pretending to send.
-interface Props { variant?: 'partner' | 'email'; title?: string; interests?: string[]; button: string; endpoint?: string; emailLabel?: string; id: string; }
-const { variant = 'partner', title, interests = [], button, endpoint = '', emailLabel = 'Work email', id } = Astro.props;
-const field = 'mt-1.5 block w-full min-h-12 rounded-sm border border-zinc-400 bg-white px-3 text-base text-ink';
+interface Props {
+  variant?: 'partner' | 'email' | 'contact'; title?: string; interests?: string[]; button: string; endpoint?: string; emailLabel?: string; id: string;
+  // contact variant
+  email?: string; steps?: string[]; subject?: string; template?: string;
+}
+const { variant = 'partner', title, interests = [], button, endpoint = '', emailLabel = 'Work email', id, email = '', steps = [], subject = '', template = '' } = Astro.props;
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(template)}`;
+const placeholderEmail = /example\.(com|org)$/.test(email);
+const field = 'mt-1.5 block w-full min-h-12 rounded-sm border border-paper-line bg-paper-field px-3 text-base font-normal text-ink transition-colors hover:border-paper-ink focus:border-paper-ink focus:bg-white';
 ---
-{variant === 'partner' ? (
-  <form class="lead-form flex flex-col gap-4 rounded-md bg-white p-6 text-ink md:p-8" action={endpoint || undefined} method="post" data-endpoint={endpoint} novalidate>
+{variant === 'contact' ? (
+  <div class="flex flex-col gap-6 rounded-md bg-paper p-6 text-ink md:p-8">
+    {title && <p class="font-display text-2xl font-bold uppercase leading-tight">{title}</p>}
+    <ol class="flex flex-col gap-4" role="list">
+      {steps.map((st, i) => (
+        <li class="flex gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand font-display text-sm font-bold text-white" aria-hidden="true">{i + 1}</span>
+          <div class="flex flex-col gap-2.5 pt-0.5">
+            <p class="text-paper-ink">{st}</p>
+            {i === 1 && interests.length > 0 && (
+              <ul class="flex flex-wrap gap-1.5" role="list" aria-label="For example">
+                {interests.map((o) => <li class="rounded-full border border-paper-line/60 px-2.5 py-1 text-xs font-medium text-paper-ink">{o}</li>)}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="flex flex-col gap-3">
+      <a href={mailto} class="btn-primary w-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+        {button}
+      </a>
+      <div class="flex flex-wrap items-center justify-center gap-x-2 text-sm text-paper-ink">
+        <span>Or write to <span class="font-semibold text-ink select-all">{email}</span></span>
+        <button type="button" class="copy-email min-h-11 px-2 font-semibold text-brand-dark underline underline-offset-4 hover:text-ink" data-email={email}>Copy</button>
+        <span class="sr-only" role="status" aria-live="polite"></span>
+      </div>
+      {placeholderEmail && <p class="text-center"><span class="placeholder-flag">Placeholder address: set partnerEmail in site.json</span></p>}
+    </div>
+  </div>
+) : variant === 'partner' ? (
+  <form class="lead-form flex flex-col gap-4 rounded-md bg-paper p-6 text-ink md:p-8" action={endpoint || undefined} method="post" data-endpoint={endpoint} novalidate>
     {title && <p class="font-display text-2xl font-bold uppercase">{title}</p>}
-    <label class="text-sm font-semibold">Name<input class={field} type="text" name="name" autocomplete="name" required /></label>
-    <label class="text-sm font-semibold">Company<input class={field} type="text" name="company" autocomplete="organization" required /></label>
-    <label class="text-sm font-semibold">{emailLabel}<input class={field} type="email" name="email" autocomplete="email" required /></label>
-    <label class="text-sm font-semibold">Interested in
+    <label class="text-sm font-medium text-paper-ink">Name<input class={field} type="text" name="name" autocomplete="name" required /></label>
+    <label class="text-sm font-medium text-paper-ink">Company<input class={field} type="text" name="company" autocomplete="organization" required /></label>
+    <label class="text-sm font-medium text-paper-ink">{emailLabel}<input class={field} type="email" name="email" autocomplete="email" required /></label>
+    <label class="text-sm font-medium text-paper-ink">Interested in
       <select class={field} name="interest">{interests.map((o) => <option>{o}</option>)}</select>
     </label>
     <button type="submit" class="btn-primary w-full">{button}</button>
@@ -30,6 +68,19 @@ const field = 'mt-1.5 block w-full min-h-12 rounded-sm border border-zinc-400 bg
 )}
 
 <script>
+  // Contact variant: copy the address for people whose mail button does nothing (webmail).
+  document.querySelectorAll<HTMLButtonElement>('.copy-email').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const live = b.nextElementSibling as HTMLElement | null;
+      try {
+        await navigator.clipboard.writeText(b.dataset.email || '');
+        b.textContent = 'Copied';
+        if (live) live.textContent = 'Email address copied';
+        setTimeout(() => { b.textContent = 'Copy'; if (live) live.textContent = ''; }, 2000);
+      } catch { /* clipboard blocked: the address is still selectable */ }
+    });
+  });
+
   document.querySelectorAll<HTMLFormElement>('.lead-form').forEach((form) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

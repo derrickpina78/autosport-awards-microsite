@@ -4,6 +4,7 @@ import CardGrid from '../components/CardGrid.astro';
 import TierCards from '../components/TierCards.astro';
 import LeadForm from '../components/LeadForm.astro';
 import partner from '../data/partner.json';
+import site from '../data/site.json';
 const cases = partner.cases.map((c) => ({ title: c.name, text: c.text, image: c.image }));
 ---
 <section id="partner" class="section relative bg-gradient-to-b from-maroon-2 to-ink">
@@ -18,7 +19,11 @@ const cases = partner.cases.map((c) => ({ title: c.name, text: c.text, image: c.
         <p class="eyebrow">Opportunities for 2027</p>
         <TierCards items={partner.tiers} note={partner.tiersNote} />
       </div>
-      <LeadForm id="partner-form" variant="partner" title={partner.form.title} interests={partner.form.interests} button={partner.form.button} endpoint={partner.form.endpoint} />
+      <LeadForm
+        id="partner-contact" variant="contact" email={site.partnerEmail}
+        title={partner.contact.title} steps={partner.contact.steps} interests={partner.contact.interests}
+        button={partner.contact.button} subject={partner.contact.subject} template={partner.contact.template}
+      />
     </div>
   </div>
 </section>

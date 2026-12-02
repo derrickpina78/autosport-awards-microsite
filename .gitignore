@@ -3,3 +3,9 @@ dreamhost-git-key
 dreamhost-git-key.pub
 # Local Netlify folder
 .netlify
+
+# Video files (too big for git; host them separately)
+*.mp4
+*.mov
+*.m4v
+*.webm

@@ -88,6 +88,31 @@ All video stays off this site's hosting:
 - Adaptive streaming (HLS/Mux) can be added inside `VideoFeature.astro` and the
   shared player in `Base.astro` without touching any section.
 
+## Section background photos
+
+Any section except the hero and the closing band can have a photo behind it.
+Add a `background` block to that section's file in `src/data/`:
+
+```json
+"background": {
+  "image": "/src/assets/images/venue-roundhouse.jpg",
+  "align": "center",
+  "scale": "cover",
+  "scrim": 60,
+  "fade": true
+}
+```
+
+| Setting | Options | What it does |
+|---|---|---|
+| `image` | a path in `src/assets/images/` | The photo. A wrong path stops the build. |
+| `align` | `center` (default) · `top` | Which part of the photo stays in view when it's cropped. |
+| `scale` | `cover` (default) · `contain` | `cover` fills the section and crops; `contain` shows the whole photo. |
+| `scrim` | `0`–`100` (default `60`) | Dark overlay strength. Higher = easier to read text. |
+| `fade` | `true` (default) · `false` | Fades the photo into the page colour at the bottom, like the hero. |
+
+The photo replaces the section's usual background colour. Remove the block to go back.
+
 ## Pages CMS
 
 1. Put this repo in the company GitHub organization.

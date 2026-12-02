@@ -63,5 +63,22 @@
     ],
     "button": "Send me the deck",
     "endpoint": ""
+  },
+  "contact": {
+    "title": "Get the 2027 partnership deck",
+    "steps": [
+      "Email our partnerships team using the button below.",
+      "Tell us your name, company and what you're interested in.",
+      "We'll reply with the 2027 partnership deck."
+    ],
+    "interests": [
+      "Award presenting partner",
+      "Experience partner",
+      "Venue & screen partner",
+      "Hospitality & tables"
+    ],
+    "button": "Email the partnerships team",
+    "subject": "Autosport Awards 2027 partnership",
+    "template": "Name:\nCompany:\nInterested in:\n"
   }
 }

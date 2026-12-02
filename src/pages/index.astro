@@ -4,6 +4,7 @@
 // ever change the JSON in src/data.
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import SectionBg, { type Background } from '../components/SectionBg.astro';
 
 import HeroSection from '../sections/HeroSection.astro';
 import VoteSection from '../sections/VoteSection.astro';
@@ -21,12 +22,14 @@ import CoverageSection from '../sections/CoverageSection.astro';
 import GallerySection from '../sections/GallerySection.astro';
 import InfoSection from '../sections/InfoSection.astro';
 import CtaSection from '../sections/CtaSection.astro';
+import LookbackSection from '../sections/LookbackSection.astro';
+import PowerIndexSection from '../sections/PowerIndexSection.astro';
 
 const sections = {
   hero: HeroSection, vote: VoteSection, stats: StatsSection, film: FilmSection, night: NightSection,
   chapters: ChaptersSection, winners: WinnersSection, hosts: HostsSection, experience: ExperienceSection,
   moments: MomentsSection, partner: PartnerSection, partners: PartnersSection, coverage: CoverageSection,
-  gallery: GallerySection, info: InfoSection, cta: CtaSection,
+  gallery: GallerySection, info: InfoSection, cta: CtaSection, lookback: LookbackSection, powerindex: PowerIndexSection,
 } as const;
 type SectionId = keyof typeof sections;
 
@@ -35,20 +38,35 @@ const order = site.sectionOrder[phase] as SectionId[];
 const unknown = order.filter((id) => !(id in sections));
 if (unknown.length) throw new Error(`Unknown section id(s) in site.json sectionOrder.${phase}: ${unknown.join(', ')}`);
 
+// Optional section background photos: a `background` object in the section's
+// own data file (see SectionBg.astro). The hero and the closing CTA band
+// already have their own photos, so they're skipped.
+const dataFiles = import.meta.glob<{ background?: Background }>('../data/*.json', { eager: true, import: 'default' });
+const bgFor = (id: SectionId) =>
+  id === 'hero' || id === 'cta' ? undefined : dataFiles[`../data/${id}.json`]?.background;
+
 const navAll = [
   { id: 'vote', href: '#vote', label: 'Fan Vote' },
   { id: 'chapters', href: '#awards', label: 'The Awards' },
-  { id: 'winners', href: '#winners', label: 'Winners' },
-  { id: 'moments', href: '#moments', label: 'Moments' },
+  { id: 'lookback', href: '#lookback', label: 'Looking Back' },
   { id: 'partner', href: '#partner', label: 'Partners' },
   { id: 'info', href: '#info', label: 'Event Info' },
 ];
-const nav = navAll.filter((n) => order.includes(n.id as SectionId));
-const secondaryCta = phase === 'voting' ? { href: '#vote', label: 'Vote' } : undefined;
+// Nav follows the page order for the current phase.
+const nav = navAll
+  .filter((n) => order.includes(n.id as SectionId))
+  .sort((a, b) => order.indexOf(a.id as SectionId) - order.indexOf(b.id as SectionId));
 ---
-<Base nav={nav} primaryCta={{ href: '#partner', label: 'Partner with us' }} secondaryCta={secondaryCta}>
+<Base nav={nav} primaryCta={{ href: '#partner', label: 'Partner with us' }}>
   {order.map((id) => {
     const Section = sections[id];
-    return <Section />;
+    const bg = bgFor(id);
+    // With a photo, the section's own colour/gradient is switched off so the photo shows.
+    return bg ? (
+      <div class="relative isolate bg-ink [&>section]:bg-none! [&>section]:bg-transparent!">
+        <SectionBg section={id} {...bg} />
+        <Section />
+      </div>
+    ) : <Section />;
   })}
 </Base>

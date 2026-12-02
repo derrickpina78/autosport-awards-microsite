@@ -1,0 +1,43 @@
+---
+// Shared helper (like Img and Logo, not one of the 14): an optional background
+// photo behind a section, set by a `background` object in that section's JSON.
+// index.astro places it; sections don't need to know about it.
+//
+//   "background": {
+//     "image": "/src/assets/images/venue-roundhouse.jpg",
+//     "align": "center",   // "center" or "top": which part of the photo stays in view
+//     "scale": "cover",    // "cover" fills the section (crops) · "contain" shows the whole photo
+//     "scrim": 60,         // 0–100: how dark the overlay is (higher = easier to read text)
+//     "fade": true         // fade the photo out into the page colour at the bottom
+//   }
+import Img from './Img.astro';
+
+export interface Background {
+  image: string;
+  align?: 'center' | 'top';
+  scale?: 'cover' | 'contain';
+  scrim?: number;
+  fade?: boolean;
+}
+interface Props extends Background { section: string; }
+const { section, image, align = 'center', scale = 'cover', scrim = 60, fade = true } = Astro.props;
+
+// Wrong values fail the build with a plain message, like wrong image paths do.
+const where = `src/data/${section}.json → background`;
+if (!['center', 'top'].includes(align)) throw new Error(`${where}.align must be "center" or "top" (got "${align}").`);
+if (!['cover', 'contain'].includes(scale)) throw new Error(`${where}.scale must be "cover" or "contain" (got "${scale}").`);
+if (typeof scrim !== 'number' || scrim < 0 || scrim > 100) throw new Error(`${where}.scrim must be a number from 0 to 100 (got "${scrim}").`);
+---
+<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  <Img
+    src={image}
+    alt=""
+    class:list={[
+      'h-full w-full',
+      scale === 'cover' ? 'object-cover' : 'object-contain',
+      align === 'top' ? 'object-top' : 'object-center',
+    ]}
+  />
+  {scrim > 0 && <div class="absolute inset-0 bg-ink" style={`opacity: ${scrim / 100}`}></div>}
+  {fade && <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-ink"></div>}
+</div>
