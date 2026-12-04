@@ -1,6 +1,16 @@
 {
   "eyebrow": "Coverage & reach",
   "title": "The stories that travelled",
+  
+  "background": {
+  "image": "/src/assets/images/bg-stories.jpg",
+  "align": "top",
+  "scale": "cover",
+  "scrim": 90,
+  "fade": true
+  },
+
+
   "stats": [
     {
       "value": "106M",
@@ -12,13 +22,11 @@
     },
     {
       "value": "2.15M",
-      "label": "Social engagements",
-      "flag": "Deck also says 500K. Confirm."
+      "label": "Social engagements"
     },
     {
       "value": "400+",
-      "label": "Guests at Roundhouse",
-      "flag": "Deck also says 650. Confirm."
+      "label": "Guests at Roundhouse"
     }
   ],
   "outlets": [

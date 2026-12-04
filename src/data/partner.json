@@ -53,7 +53,7 @@
     }
   ],
   "form": {
-    "title": "Get the 2027 partnership deck",
+    "title": "Inquire about partnering",
     "interests": [
       "Award presenting partner",
       "Experience partner",
@@ -65,11 +65,10 @@
     "endpoint": ""
   },
   "contact": {
-    "title": "Get the 2027 partnership deck",
+    "title": "Inquire about partnering",
     "steps": [
       "Email our partnerships team using the button below.",
-      "Tell us your name, company and what you're interested in.",
-      "We'll reply with the 2027 partnership deck."
+      "Tell us your name, company and what you're interested in."
     ],
     "interests": [
       "Award presenting partner",
@@ -77,7 +76,7 @@
       "Venue & screen partner",
       "Hospitality & tables"
     ],
-    "button": "Email the partnerships team",
+    "button": "Email the team",
     "subject": "Autosport Awards 2027 partnership",
     "template": "Name:\nCompany:\nInterested in:\n"
   }

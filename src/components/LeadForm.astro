@@ -37,8 +37,7 @@ const field = 'mt-1.5 block w-full min-h-12 rounded-sm border border-paper-line 
         {button}
       </a>
       <div class="flex flex-wrap items-center justify-center gap-x-2 text-sm text-paper-ink">
-        <span>Or write to <span class="font-semibold text-ink select-all">{email}</span></span>
-        <button type="button" class="copy-email min-h-11 px-2 font-semibold text-brand-dark underline underline-offset-4 hover:text-ink" data-email={email}>Copy</button>
+        <span><span class="font-semibold text-ink select-all">{email}</span></span>
         <span class="sr-only" role="status" aria-live="polite"></span>
       </div>
       {placeholderEmail && <p class="text-center"><span class="placeholder-flag">Placeholder address: set partnerEmail in site.json</span></p>}

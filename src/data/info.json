@@ -3,6 +3,16 @@
   "title": "Roundhouse, London",
   "body": "Built in 1846 as a railway turntable shed, rocked by Hendrix, Bowie and The Doors, and now a modern performance space.",
   "image": "/src/assets/images/roundhouse-exterior.jpg",
+  
+  "background": {
+  "image": "/src/assets/images/bg-fans.jpg",
+  "align": "top",
+  "scale": "cover",
+  "scrim": 90,
+  "fade": true
+  },
+  
+  
   "facts": [
     {
       "label": "Date",
