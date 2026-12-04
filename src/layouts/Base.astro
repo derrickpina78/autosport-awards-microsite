@@ -9,7 +9,7 @@ import Logo from '../components/Logo.astro';
 import site from '../data/site.json';
 
 interface NavLink { href: string; label: string; }
-interface Props { nav: NavLink[]; primaryCta: NavLink; }
+interface Props { nav: NavLink[]; primaryCta?: NavLink; }
 const { nav, primaryCta } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -41,7 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           </ul>
         </nav>
         <div class="flex items-center gap-2">
-          <a href={primaryCta.href} class="btn-primary min-h-10 px-4 text-sm">{primaryCta.label}</a>
+          {primaryCta && <a href={primaryCta.href} class="btn-primary min-h-10 px-4 text-sm">{primaryCta.label}</a>}
           <button type="button" id="menu-btn" class="flex h-11 w-11 items-center justify-center rounded-sm border border-white/30 lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>

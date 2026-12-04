@@ -11,6 +11,7 @@ interface Props {
   poster: string; videoDesktop?: string; videoMobile?: string;
   ctas?: Cta[];
   countdownTo?: string; countdownLabel?: string; countdownConfirmed?: boolean;
+  scrim?: number; // 0–100: extra even darkening on top of the built-in top-to-bottom fade
 }
 const p = Astro.props;
 const btn = { primary: 'btn-primary', outline: 'btn-outline', light: 'btn-light' };
@@ -28,6 +29,7 @@ const LogoWrap = p.headline ? 'div' : 'h1';
         data-src-desktop={p.videoDesktop} data-src-mobile={p.videoMobile}
       ></video>
     )}
+    {!!p.scrim && <div class="absolute inset-0 bg-ink" style={`opacity: ${Math.min(Math.max(p.scrim, 0), 100) / 100}`}></div>}
     <div class="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-ink"></div>
   </div>
 
@@ -41,7 +43,7 @@ const LogoWrap = p.headline ? 'div' : 'h1';
         {p.badge}
       </p>
     )}
-    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-white/75">{p.dateLine}</p>
+    <p class="mt-2 rounded-full border border-white/20 bg-ink/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur-sm sm:px-5 sm:text-sm sm:tracking-[0.2em]">{p.dateLine}</p>
     {p.headline && <h1 class="head-xl max-w-5xl">{p.headline}</h1>}
     <p class="lede max-w-xl">{p.subhead}</p>
     {p.ctas?.length ? (

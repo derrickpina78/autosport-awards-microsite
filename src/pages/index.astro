@@ -57,7 +57,7 @@ const nav = navAll
   .filter((n) => order.includes(n.id as SectionId))
   .sort((a, b) => order.indexOf(a.id as SectionId) - order.indexOf(b.id as SectionId));
 ---
-<Base nav={nav} primaryCta={{ href: '#partner', label: 'Partner with us' }}>
+<Base nav={nav}>
   {order.map((id) => {
     const Section = sections[id];
     const bg = bgFor(id);

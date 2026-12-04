@@ -1,7 +1,8 @@
 {
   "headline": "",
-  "subhead": "Racing's defining night returns: the champions, the icons and the breakout names, in one room.",
+  "subhead": "Racing's defining night returns for the 39th time: the champions, the icons and the breakout names, in one room.",
   "poster": "/src/assets/images/hero-stage.jpg",
+  "scrim": 50,
   "videoDesktop": "",
   "videoMobile": ""
 }

@@ -1,22 +1,7 @@
 {
   "eyebrow": "2026",
   "title": "The Winners Circle",
-  "features": [
-    {
-      "eyebrow": "Inaugural Autosport Champion",
-      "name": "Lando Norris",
-      "text": "From 2016 McLaren Autosport BRDC Young Driver of the Year to Formula 1 World Champion. Presented by Sir Jackie Stewart, who gave Norris his first Autosport honour in 2013.",
-      "image": "/src/assets/images/lando-champion-stage.jpg",
-      "clip": ""
-    },
-    {
-      "eyebrow": "Gold Medal Icon",
-      "name": "Ross Brawn",
-      "text": "A lifetime that shaped modern Grand Prix racing. Presented by Jean Todt and Martin Brundle, joining past recipients Todt, Roger Penske and Sir Jackie Stewart.",
-      "image": "/src/assets/images/ross-brawn-gold-medal.jpg",
-      "clip": ""
-    }
-  ],
+  "features": [],
   "items": [
     {
       "name": "Isack Hadjar",

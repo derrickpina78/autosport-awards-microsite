@@ -20,7 +20,8 @@ interface Props { items: Item[]; variant: Variant; cols?: 2 | 3 | 4; mobile?: 's
 const { items, variant, cols = 3, mobile = 'stack', layout = 'grid', label = '' } = Astro.props;
 const carousel = layout === 'carousel';
 const scroll = !carousel && mobile === 'scroll';
-// Carousel slide widths. "!" because Swiper's own CSS would force 100% width.
+// Carousel slides. "!" because Swiper's own CSS would force display:block (breaking the
+// bottom-aligned buttons), full height and 100% width.
 const slideW = 'w-[82%]! sm:w-[45%]! lg:w-[30%]!';
 const colClass = { 2: 'md:grid-cols-2', 3: 'sm:grid-cols-2 lg:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[cols];
 const imgSizes = { 2: '(min-width: 768px) 50vw, 100vw', 3: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', 4: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw' }[cols];
@@ -39,7 +40,7 @@ const imgSizes = { 2: '(min-width: 768px) 50vw, 100vw', 3: '(min-width: 1024px) 
 <div class:list={[carousel && 'swiper overflow-visible!']} aria-label={carousel ? label : undefined}>
 <ul class:list={carousel ? 'swiper-wrapper' : [scroll ? '-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0' : 'grid', 'gap-4 md:gap-5', colClass]} role="list">
   {items.map((it) => (
-    <li class:list={['card flex', variant === 'person' ? 'flex-col sm:flex-row' : 'flex-col', scroll && 'w-[82%] shrink-0 snap-start sm:w-auto', carousel && ['swiper-slide h-auto!', slideW]]}>
+    <li class:list={['card flex', variant === 'person' ? 'flex-col sm:flex-row' : 'flex-col', scroll && 'w-[82%] shrink-0 snap-start sm:w-auto', carousel && ['swiper-slide flex! h-auto!', slideW]]}>
       {it.image && (
         <div class:list={[
           'relative shrink-0 overflow-hidden',
